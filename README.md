@@ -88,7 +88,7 @@ python -m hullkg.cli --stats
 python -m unittest discover -s tests -v
 ```
 
-当前 16 项测试通过，覆盖：原始数据哈希、76 条去重、98 个实体、关系分布、Cypher 的 174 条语句计数、检索命中与证据可追溯、未知问题不编造、prompt 约束、JSON 解析与规则校验。
+当前 17 项测试通过，覆盖：原始数据哈希、76 条去重、98 个实体、关系分布、Cypher 的 174 条语句计数、检索命中与证据可追溯、未知问题不编造、prompt 约束、JSON 解析与规则校验，以及 Notebook 输出路径保护。
 
 ## 用 Neo4j 查看图谱
 
@@ -107,7 +107,7 @@ MATCH p=()-[r:uses]->(n:Entity {name:'激光经纬仪'}) RETURN p;
 - 已修复原记录中的变量名不一致、设备编号不一致、`generate()` 清理代码不可达等问题；
 - 需要自备模型权重与合法语料，通过 `OPENPANGU_MODEL_PATH`、`HULL_CORPUS_PATH` 配置。
 
-> 中文语料与模型权重不随仓库分发。重新执行抽取 notebook 时，结果会写入 `data/kg_triples_multi_agent.json`；如希望保留原始记录，可先备份该文件或修改输出路径。
+> 中文语料与模型权重不随仓库分发。重新执行抽取 notebook 时，复现结果会另存到 `data/kg_triples_reproduced.json`，原始的 `data/kg_triples_multi_agent.json` 保持不变，便于对照和回溯。
 
 ## 当前范围与后续
 

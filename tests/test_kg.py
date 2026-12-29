@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import re
 import unittest
 from pathlib import Path
@@ -149,7 +150,13 @@ class PipelineUnitTests(unittest.TestCase):
         self.assertEqual(len(merged), 1)
         self.assertEqual(merged[0]["confidence"], 0.9)
 
+    def test_notebook_writes_reproduction_to_separate_file(self):
+        notebook = ROOT / "notebooks" / "openpangu_extraction_and_rag.ipynb"
+        nb = json.loads(notebook.read_text(encoding="utf-8"))
+        code = "\n".join("".join(c.get("source", [])) for c in nb["cells"] if c["cell_type"] == "code")
+        self.assertIn('"kg_triples_reproduced.json"', code)
+        self.assertNotIn('"kg_triples_multi_agent.json").write_text', code)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
-
