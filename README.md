@@ -3,7 +3,7 @@
 **Ship Hull Assembly · Knowledge Graph & KG-RAG**  
 从船体总装工艺文本中抽取「实体—关系—实体」三元组，存入图数据库结构，并用检索到的三元组作为证据，交给大模型进行有依据的问答。
 
-围绕船体总装场景，项目完成了从工艺文本清洗、分层切分、本体约束抽取、规则校验、实体归一与合并，到 Neo4j 存储、交互式图谱浏览和 KG-RAG 检索的完整实验链路。当前数据集包括 **76 条三元组、98 个实体**，并提供零依赖的离线检索演示。
+围绕船体总装场景，项目完成了从工艺文本清洗、分层切分、本体约束抽取、规则校验、实体归一与合并，到 Neo4j 存储、交互式图谱浏览和 KG-RAG 检索的完整实验链路。当前数据集包括 **76 条三元组、98 个实体**，并提供基于本地 BGE 中文模型的语义证据检索、阈值拒答与关键词回退。
 
 > 当前定位为小规模、可追溯的研究型原型：保留原始抽取结果，包括 OCR 错字与部分关系偏差；这些真实样本也是后续做错误分析和检索评测的基础。
 
@@ -19,15 +19,16 @@ flowchart LR
     D --> E[MergeAgent<br/>实体名归一 · 三元组去重]
     E --> F[QueryAgent<br/>低置信度时澄清]
     F --> G[(JSON 76 条<br/>Neo4j 图)]
-    G --> H[关键词实体召回<br/>Top-5 实体]
-    H --> I[关联三元组<br/>最多 10 条证据]
-    I --> J[OpenPangu 生成<br/>有证据约束的回答]
+    G --> H[本地 BGE 向量检索<br/>三元组 Top-5]
+    H --> I{Top-1 相似度 >= 0.65?}
+    I -->|否| K[证据不足 · 不返回证据]
+    I -->|是| J[OpenPangu 生成<br/>有证据约束的回答]
 ```
 
 - **领域本体**：设计 13 类实体、10 类候选关系，覆盖分段、基准线、支承装置、吊装/测量/调整工具、定位/画线/焊接/装配方法、公差/尺寸/质量标准。
 - **抽取流水线**：四个角色共享同一个 openPangu-7B 实例，通过不同提示与规则完成抽取、校验、合并和低置信度澄清，属于单模型多提示 + 规则后处理。
 - **知识存储**：[三元组 JSON](data/kg_triples_multi_agent.json) 保存原始抽取结果；[Neo4j Cypher 脚本](data/import_chapter6.cypher) 包含 98 条节点语句与 76 条关系语句，可直接导入 Browser。
-- **KG-RAG**：jieba 关键词重叠检索实体，取相关三元组作为证据，拼接受约束的 prompt 交给 openPangu；保留证据编号与置信度，方便追溯。
+- **KG-RAG**：默认将问题与 76 条三元组分别编码为 512 维向量，按余弦相似度取 Top-5 证据；Top-1 低于 0.65 时返回“证据不足”，不交给模型硬答；模型或索引缺失时自动回退 jieba 关键词检索。
 
 ## 原始实验记录
 
@@ -54,9 +55,48 @@ flowchart LR
 
 该精确率来自原始实验的抽样人工判断，用于比较不同抽取策略。样本量较小、标注者单一，且未测召回率与问答准确率。
 
-## 快速体验：零依赖离线演示
+## 向量检索升级与实测
 
-只需要 Python 3.10+，无需安装依赖、Neo4j、大模型或 GPU。
+原版用 jieba 做词面匹配，同义改写时召回有限。升级版采用三元组级语义检索：
+
+1. 将每条三元组按中文关系模板转成一句话，例如 `船台中心线 使用 激光经纬仪。`；
+2. 使用 `BAAI/bge-small-zh-v1.5` 在 CPU 上编码为归一化向量，生成 76 × 512 的本地索引；
+3. 查询问题使用同一模型编码，以点积计算余弦相似度并返回 Top-5；
+4. Top-1 相似度低于 `0.65` 时判为证据不足，不把低相关三元组交给大模型。
+
+`data/vector_index/manifest.json` 记录模型配置哈希、原始三元组哈希、索引哈希、向量数与维度；每次加载时校验，数据或模型变化后不会误用旧索引。
+
+### 30 题对照评测
+
+评测集包含 10 条精确问法、12 条同义改写、8 条知识库无法回答的问题。标准答案是人工标注的原始三元组下标。
+
+| 检索方案 | Hit@1 | Recall@5 | MRR@5 |
+|---|---:|---:|---:|
+| 关键词检索 | 0.1364 | 0.5758 | 0.2765 |
+| **本地向量检索** | **0.9545** | **0.9545** | **0.9697** |
+| 等权 RRF 混合 | 0.5455 | 0.8636 | 0.7023 |
+
+- 同义改写题上，关键词 Recall@5 为 0.4861、MRR@5 为 0.125；向量检索分别为 **0.9306、0.9444**。
+- 精确问法上，向量 Recall@5 为 **0.9833**，关键词为 0.6833。
+- 等权 RRF 会放大关键词错误 Top-1，整体指标低于纯向量，因此当前默认只用向量排序；关键词保留为无模型时的回退方案。
+
+拒答阈值对比：
+
+| 阈值 | 可答题覆盖率 | 无答案题误放行率 |
+|---:|---:|---:|
+| 0.60 | 100% | 12.5% |
+| **0.65** | **95.5%** | **0%** |
+
+当前选择更重视可靠性的 `0.65`：22 条可答题中 21 条通过门槛，8 条无答案题全部拒答。该阈值在 30 题开发集上分析得到，后续需用更多独立样本校准；可答题中较难的 P05 得分为 0.6295，接近边界。
+
+## 快速体验：本地语义检索演示
+
+需要 Python 3.10+，无需 GPU、Neo4j 或大语言模型。向量模型约 183 MB，不随仓库分发；下载到项目 `models` 目录即可，该目录已被 `.gitignore` 忽略。
+
+```powershell
+pip install -r requirements-optional.txt
+modelscope download --model BAAI/bge-small-zh-v1.5 --local_dir models\bge-small-zh-v1.5
+```
 
 ```powershell
 python demo\demo_server.py
@@ -65,9 +105,11 @@ python demo\demo_server.py
 打开 <http://127.0.0.1:18200>：
 
 - 力导向图展示 98 个实体节点和 76 条关系边；
-- 可输入工艺问题，查看命中的实体与原始三元组证据；
+- 默认使用本地向量检索，显示相似度、命中实体与三元组证据；证据不足时明确提示；
 - 图上同步高亮相关实体和关系，便于讲解检索路径；
 - 预设问题包括「激光经纬仪有什么用途？」「船台上的墩木有什么作用？」等。
+
+如模型或向量依赖不可用，演示会自动回退到原关键词检索并显示当前模式，HTTP 页面仍可运行。
 
 ![原始抽取图谱局部，未做术语清洗](docs/original_graph.png)
 
@@ -77,10 +119,12 @@ python demo\demo_server.py
 
 ```powershell
 python -m hullkg.cli "激光经纬仪有什么用途？"
+python -m hullkg.cli "火星土壤的pH值是多少？"
+python -m hullkg.cli "激光经纬仪有什么用途？" --retriever keyword --top-k 3
 python -m hullkg.cli --stats
 ```
 
-离线模式只返回知识库已有三元组，不生成自然语言答案；jieba 不可用时使用字符 n-gram 作为回退。
+命令行默认 `--retriever auto`：优先使用本地向量，模型或索引不可用时回退关键词；`--retriever vector` 强制向量，`--retriever keyword` 强制原方案。`--min-score` 可调整拒答阈值，`--top-k` 控制证据条数。离线模式只返回知识库已有三元组，不生成自然语言答案。
 
 ## 测试与验证
 
@@ -88,7 +132,14 @@ python -m hullkg.cli --stats
 python -m unittest discover -s tests -v
 ```
 
-当前 17 项测试通过，覆盖：原始数据哈希、76 条去重、98 个实体、关系分布、Cypher 的 174 条语句计数、检索命中与证据可追溯、未知问题不编造、prompt 约束、JSON 解析与规则校验，以及 Notebook 输出路径保护。
+当前 24 项测试通过。除原始数据、检索、prompt 与 Notebook 输出保护外，新增向量检索测试覆盖：相似度排序、证据字段、阈值放行与拒答、空问题、缺失索引回退原因等。真实模型指标由 `scripts/evaluate_retrieval.py` 在 30 题评测集上复现，结果明细保存在 `data/retrieval_eval_results.json`。
+
+```powershell
+python scripts\build_vector_index.py
+python scripts\evaluate_retrieval.py
+```
+
+本地模型无需重新训练。修改三元组后需重新构建索引；脚本会核对数据哈希、模型配置哈希与索引哈希，避免误用旧向量。
 
 ## 用 Neo4j 查看图谱
 
@@ -114,8 +165,8 @@ MATCH p=()-[r:uses]->(n:Entity {name:'激光经纬仪'}) RETURN p;
 - **数据质量**：原始 76 条结果含 OCR 错字、关系方向与语义偏差，适合做错误分析，不是已经工艺专家审核的生产知识库。
 - **抽取范围**：仅覆盖第六章，本体尚未包含材料牌号、焊接电流等细粒度参数；四种角色共用同一模型，不是异构多智能体。
 - **Schema**：提示词列出 10 类关系，实际结果使用 6 类标签，其中 `performs`、`located_at` 不在原提示清单内；清理版代码已显式记录这一差异。
-- **检索能力**：当前是关键词实体召回，尚未实现向量检索或多跳推理，也没有问答准确率评测。
-- **下一步**：先用小规模中文向量模型（如本地 `bge-small-zh-v1.5`）做三元组级语义召回，与关键词检索组成混合召回，并用改写问题集比较 Recall@5；同时清理 OCR 术语、补充人工校对与独立评测。
+- **检索能力**：已实现本地向量主检索、阈值拒答与关键词回退；当前为单跳三元组召回，尚未实现多跳推理，生成答案的质量也需单独评测。
+- **下一步**：清洗 OCR 术语并重新校对三元组，扩充评测集与独立验证阈值；对多证据问题研究同实体证据扩展或重排，再决定是否引入经过交叉验证的加权混合。
 
 ## 仓库结构
 
@@ -123,18 +174,29 @@ MATCH p=()-[r:uses]->(n:Entity {name:'激光经纬仪'}) RETURN p;
 hull-process-knowledge-graph-rag/
 ├─ data/
 │  ├─ kg_triples_multi_agent.json    # 原始 76 条抽取结果，未改
-│  └─ import_chapter6.cypher         # Neo4j 导入脚本
+│  ├─ import_chapter6.cypher         # Neo4j 导入脚本
+│  ├─ retrieval_eval.json            # 30题检索评测集与人工标准证据
+│  ├─ retrieval_eval_results.json    # 三种检索方案的逐题结果
+│  └─ vector_index/                  # 76×512 向量、文本映射、manifest
 ├─ hullkg/
 │  ├─ data.py                        # 数据加载、统计
-│  ├─ retrieval.py                   # 无大模型的实体/证据检索
+│  ├─ retrieval.py                   # 原关键词实体/证据检索
+│  ├─ vector_retrieval.py            # 本地BGE向量检索、阈值拒答、回退入口
 │  ├─ prompting.py                   # 证据格式、有约束 prompt
 │  ├─ pipeline.py                    # 抽取流水线纯 Python 部分
 │  └─ cli.py                         # 命令行检索
 ├─ demo/
 │  ├─ demo_server.py                 # 标准库 HTTP 服务
 │  └─ index.html                     # 离线图谱与证据界面
+├─ scripts/
+│  ├─ build_vector_index.py          # 编码三元组、生成manifest
+│  ├─ query_vector_index.py          # 单条查询诊断
+│  └─ evaluate_retrieval.py          # 关键词/向量/混合对照评测
 ├─ notebooks/openpangu_extraction_and_rag.ipynb
-├─ tests/test_kg.py
+├─ tests/
+│  ├─ test_kg.py
+│  └─ test_vector_retrieval.py
+├─ models/                           # 本地BGE模型（被gitignore，不随仓库分发）
 ├─ docs/original_graph.png
 ├─ docs/demo.png
 ├─ requirements-optional.txt

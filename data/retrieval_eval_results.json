@@ -1,0 +1,630 @@
+[
+  {
+    "id": "E01",
+    "type": "exact",
+    "question": "激光经纬仪有什么用途？",
+    "expected": [
+      19,
+      20,
+      21,
+      40,
+      68,
+      74
+    ],
+    "top1_vector_score": 0.7741982340812683,
+    "keyword": {
+      "hit@1": 1.0,
+      "recall@5": 0.8333333333333334,
+      "mrr@5": 1.0
+    },
+    "vector": {
+      "hit@1": 1.0,
+      "recall@5": 0.8333333333333334,
+      "mrr@5": 1.0
+    },
+    "hybrid": {
+      "hit@1": 1.0,
+      "recall@5": 0.8333333333333334,
+      "mrr@5": 1.0
+    }
+  },
+  {
+    "id": "E02",
+    "type": "exact",
+    "question": "船台定位基准包含哪些基准线？",
+    "expected": [
+      24,
+      25,
+      26
+    ],
+    "top1_vector_score": 0.8865355253219604,
+    "keyword": {
+      "hit@1": 0.0,
+      "recall@5": 0.0,
+      "mrr@5": 0.0
+    },
+    "vector": {
+      "hit@1": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0
+    },
+    "hybrid": {
+      "hit@1": 0.0,
+      "recall@5": 0.3333333333333333,
+      "mrr@5": 0.5
+    }
+  },
+  {
+    "id": "E03",
+    "type": "exact",
+    "question": "定位基准标志包括哪些？",
+    "expected": [
+      8,
+      9,
+      10
+    ],
+    "top1_vector_score": 0.8800076246261597,
+    "keyword": {
+      "hit@1": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.3333333333333333
+    },
+    "vector": {
+      "hit@1": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0
+    },
+    "hybrid": {
+      "hit@1": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0
+    }
+  },
+  {
+    "id": "E04",
+    "type": "exact",
+    "question": "脚手架和作业台车包括哪些脚手架类型？",
+    "expected": [
+      12,
+      13
+    ],
+    "top1_vector_score": 0.8667188882827759,
+    "keyword": {
+      "hit@1": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0
+    },
+    "vector": {
+      "hit@1": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0
+    },
+    "hybrid": {
+      "hit@1": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0
+    }
+  },
+  {
+    "id": "E05",
+    "type": "exact",
+    "question": "墩木包含哪些类型？",
+    "expected": [
+      15,
+      16
+    ],
+    "top1_vector_score": 0.7952702045440674,
+    "keyword": {
+      "hit@1": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5
+    },
+    "vector": {
+      "hit@1": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0
+    },
+    "hybrid": {
+      "hit@1": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0
+    }
+  },
+  {
+    "id": "E06",
+    "type": "exact",
+    "question": "横舱壁施工会用到哪些工具？",
+    "expected": [
+      45,
+      46
+    ],
+    "top1_vector_score": 0.7193603515625,
+    "keyword": {
+      "hit@1": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5
+    },
+    "vector": {
+      "hit@1": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0
+    },
+    "hybrid": {
+      "hit@1": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0
+    }
+  },
+  {
+    "id": "E07",
+    "type": "exact",
+    "question": "合拢工艺会用到哪些设备或仪器？",
+    "expected": [
+      37,
+      40
+    ],
+    "top1_vector_score": 0.7184258699417114,
+    "keyword": {
+      "hit@1": 0.0,
+      "recall@5": 0.0,
+      "mrr@5": 0.0
+    },
+    "vector": {
+      "hit@1": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0
+    },
+    "hybrid": {
+      "hit@1": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5
+    }
+  },
+  {
+    "id": "E08",
+    "type": "exact",
+    "question": "定位焊工艺有什么作用？",
+    "expected": [
+      42
+    ],
+    "top1_vector_score": 0.7618554830551147,
+    "keyword": {
+      "hit@1": 0.0,
+      "recall@5": 0.0,
+      "mrr@5": 0.0
+    },
+    "vector": {
+      "hit@1": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0
+    },
+    "hybrid": {
+      "hit@1": 0.0,
+      "recall@5": 0.0,
+      "mrr@5": 0.0
+    }
+  },
+  {
+    "id": "E09",
+    "type": "exact",
+    "question": "套割有什么作用？",
+    "expected": [
+      56
+    ],
+    "top1_vector_score": 0.6692283153533936,
+    "keyword": {
+      "hit@1": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0
+    },
+    "vector": {
+      "hit@1": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0
+    },
+    "hybrid": {
+      "hit@1": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0
+    }
+  },
+  {
+    "id": "E10",
+    "type": "exact",
+    "question": "分段余量画线切割的间距是多少？",
+    "expected": [
+      75
+    ],
+    "top1_vector_score": 0.8991889953613281,
+    "keyword": {
+      "hit@1": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.25
+    },
+    "vector": {
+      "hit@1": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0
+    },
+    "hybrid": {
+      "hit@1": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0
+    }
+  },
+  {
+    "id": "P01",
+    "type": "paraphrase",
+    "question": "校准船台基准线的光学仪器有哪些？",
+    "expected": [
+      19,
+      20,
+      21
+    ],
+    "top1_vector_score": 0.7236483693122864,
+    "keyword": {
+      "hit@1": 0.0,
+      "recall@5": 0.3333333333333333,
+      "mrr@5": 0.2
+    },
+    "vector": {
+      "hit@1": 1.0,
+      "recall@5": 0.6666666666666666,
+      "mrr@5": 1.0
+    },
+    "hybrid": {
+      "hit@1": 1.0,
+      "recall@5": 0.6666666666666666,
+      "mrr@5": 1.0
+    }
+  },
+  {
+    "id": "P02",
+    "type": "paraphrase",
+    "question": "在船台上确定船体位置时，需要先测设出哪些基准线？",
+    "expected": [
+      24,
+      25,
+      26
+    ],
+    "top1_vector_score": 0.8089487552642822,
+    "keyword": {
+      "hit@1": 0.0,
+      "recall@5": 0.0,
+      "mrr@5": 0.0
+    },
+    "vector": {
+      "hit@1": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0
+    },
+    "hybrid": {
+      "hit@1": 0.0,
+      "recall@5": 0.6666666666666666,
+      "mrr@5": 0.5
+    }
+  },
+  {
+    "id": "P03",
+    "type": "paraphrase",
+    "question": "船体装配中，用来支承船底的木墩有哪些种类？",
+    "expected": [
+      15,
+      16
+    ],
+    "top1_vector_score": 0.667974591255188,
+    "keyword": {
+      "hit@1": 0.0,
+      "recall@5": 0.5,
+      "mrr@5": 0.2
+    },
+    "vector": {
+      "hit@1": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0
+    },
+    "hybrid": {
+      "hit@1": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0
+    }
+  },
+  {
+    "id": "P04",
+    "type": "paraphrase",
+    "question": "哪种舷侧结构会使用手拉葫芦？",
+    "expected": [
+      53
+    ],
+    "top1_vector_score": 0.77219557762146,
+    "keyword": {
+      "hit@1": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.2
+    },
+    "vector": {
+      "hit@1": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0
+    },
+    "hybrid": {
+      "hit@1": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.5
+    }
+  },
+  {
+    "id": "P05",
+    "type": "paraphrase",
+    "question": "哪些环节会用到顶升船体构件的液压设备？",
+    "expected": [
+      37,
+      46
+    ],
+    "top1_vector_score": 0.6294836401939392,
+    "keyword": {
+      "hit@1": 0.0,
+      "recall@5": 0.0,
+      "mrr@5": 0.0
+    },
+    "vector": {
+      "hit@1": 1.0,
+      "recall@5": 0.5,
+      "mrr@5": 1.0
+    },
+    "hybrid": {
+      "hit@1": 0.0,
+      "recall@5": 0.5,
+      "mrr@5": 0.2
+    }
+  },
+  {
+    "id": "P06",
+    "type": "paraphrase",
+    "question": "为了让舱壁中心线不偏，允许的误差是多少？",
+    "expected": [
+      47
+    ],
+    "top1_vector_score": 0.7946581840515137,
+    "keyword": {
+      "hit@1": 0.0,
+      "recall@5": 0.0,
+      "mrr@5": 0.0
+    },
+    "vector": {
+      "hit@1": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0
+    },
+    "hybrid": {
+      "hit@1": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0
+    }
+  },
+  {
+    "id": "P07",
+    "type": "paraphrase",
+    "question": "装配下甲板时可以用哪些临时支撑结构？",
+    "expected": [
+      64
+    ],
+    "top1_vector_score": 0.6982818841934204,
+    "keyword": {
+      "hit@1": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.2
+    },
+    "vector": {
+      "hit@1": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.3333333333333333
+    },
+    "hybrid": {
+      "hit@1": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.3333333333333333
+    }
+  },
+  {
+    "id": "P08",
+    "type": "paraphrase",
+    "question": "上甲板合拢时，松紧螺丝用于什么？",
+    "expected": [
+      65
+    ],
+    "top1_vector_score": 0.8251615762710571,
+    "keyword": {
+      "hit@1": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.25
+    },
+    "vector": {
+      "hit@1": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0
+    },
+    "hybrid": {
+      "hit@1": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.3333333333333333
+    }
+  },
+  {
+    "id": "P09",
+    "type": "paraphrase",
+    "question": "艇体下段就位时会用到哪些测量工具？",
+    "expected": [
+      73,
+      74
+    ],
+    "top1_vector_score": 0.7428197860717773,
+    "keyword": {
+      "hit@1": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.25
+    },
+    "vector": {
+      "hit@1": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0
+    },
+    "hybrid": {
+      "hit@1": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0
+    }
+  },
+  {
+    "id": "P10",
+    "type": "paraphrase",
+    "question": "怎样减少定位焊阶段出现的焊接变形？",
+    "expected": [
+      42
+    ],
+    "top1_vector_score": 0.7981859445571899,
+    "keyword": {
+      "hit@1": 0.0,
+      "recall@5": 0.0,
+      "mrr@5": 0.0
+    },
+    "vector": {
+      "hit@1": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0
+    },
+    "hybrid": {
+      "hit@1": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.25
+    }
+  },
+  {
+    "id": "P11",
+    "type": "paraphrase",
+    "question": "总段焊接时采用什么施焊方式？",
+    "expected": [
+      70
+    ],
+    "top1_vector_score": 0.8035522699356079,
+    "keyword": {
+      "hit@1": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.2
+    },
+    "vector": {
+      "hit@1": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0
+    },
+    "hybrid": {
+      "hit@1": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0
+    }
+  },
+  {
+    "id": "P12",
+    "type": "paraphrase",
+    "question": "在船台上组装甲板分段时，它位于何处？",
+    "expected": [
+      63
+    ],
+    "top1_vector_score": 0.8733040690422058,
+    "keyword": {
+      "hit@1": 0.0,
+      "recall@5": 0.0,
+      "mrr@5": 0.0
+    },
+    "vector": {
+      "hit@1": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0
+    },
+    "hybrid": {
+      "hit@1": 0.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.3333333333333333
+    }
+  },
+  {
+    "id": "U01",
+    "type": "unanswerable",
+    "question": "火星土壤的pH值是多少？",
+    "expected": [],
+    "top1_vector_score": 0.39058858156204224,
+    "keyword": null,
+    "vector": null,
+    "hybrid": null
+  },
+  {
+    "id": "U02",
+    "type": "unanswerable",
+    "question": "船体钢板焊接电流应该设置为多少安培？",
+    "expected": [],
+    "top1_vector_score": 0.5957040786743164,
+    "keyword": null,
+    "vector": null,
+    "hybrid": null
+  },
+  {
+    "id": "U03",
+    "type": "unanswerable",
+    "question": "船用钢板的屈服强度最低是多少MPa？",
+    "expected": [],
+    "top1_vector_score": 0.5436317920684814,
+    "keyword": null,
+    "vector": null,
+    "hybrid": null
+  },
+  {
+    "id": "U04",
+    "type": "unanswerable",
+    "question": "船体涂装完成后需要等待多长时间才能下水？",
+    "expected": [],
+    "top1_vector_score": 0.5805109739303589,
+    "keyword": null,
+    "vector": null,
+    "hybrid": null
+  },
+  {
+    "id": "U05",
+    "type": "unanswerable",
+    "question": "舾装阶段电缆桥架应如何布置？",
+    "expected": [],
+    "top1_vector_score": 0.6293290853500366,
+    "keyword": null,
+    "vector": null,
+    "hybrid": null
+  },
+  {
+    "id": "U06",
+    "type": "unanswerable",
+    "question": "船用主机的额定功率是多少千瓦？",
+    "expected": [],
+    "top1_vector_score": 0.5725096464157104,
+    "keyword": null,
+    "vector": null,
+    "hybrid": null
+  },
+  {
+    "id": "U07",
+    "type": "unanswerable",
+    "question": "船厂焊工的高温补贴标准是多少？",
+    "expected": [],
+    "top1_vector_score": 0.5328530073165894,
+    "keyword": null,
+    "vector": null,
+    "hybrid": null
+  },
+  {
+    "id": "U08",
+    "type": "unanswerable",
+    "question": "集装箱船最多可以装载多少个标准箱？",
+    "expected": [],
+    "top1_vector_score": 0.5672193169593811,
+    "keyword": null,
+    "vector": null,
+    "hybrid": null
+  }
+]

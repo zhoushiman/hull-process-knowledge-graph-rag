@@ -1,6 +1,8 @@
 # The offline demo, CLI, and tests need only the Python 3.10+ standard library.
 # Optional: original keyword-retrieval tokenizer
 jieba==0.42.1
+# Optional: CPU semantic retrieval with the local BGE model (numpy is pulled by sentence-transformers)
+sentence-transformers==3.4.1
 # Optional for the openPangu notebook; install the PyTorch build matching your hardware.
 transformers==4.53.2
 tqdm

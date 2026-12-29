@@ -1,7 +1,9 @@
-"""零依赖离线演示：静态图谱 + 实体召回证据，不调用大模型。
+"""离线演示：静态图谱 + 证据检索，不调用大模型。
 
 Run:  python demo\\demo_server.py
 Open: http://127.0.0.1:18200
+
+若本地 BGE 模型与向量索引可用则默认使用向量召回；否则自动回退关键词检索。
 """
 from __future__ import annotations
 
@@ -18,9 +20,12 @@ if str(ROOT) not in sys.path:
 
 from hullkg.data import RELATION_LABELS, entity_degree, graph_stats, load_triples  # noqa: E402
 from hullkg.retrieval import Retriever  # noqa: E402
+from hullkg.vector_retrieval import try_load_vector_retriever  # noqa: E402
 
 TRIPLES = load_triples()
-RETRIEVER = Retriever(TRIPLES)
+VECTOR_RETRIEVER, VECTOR_FALLBACK_REASON = try_load_vector_retriever(TRIPLES)
+RETRIEVER = VECTOR_RETRIEVER if VECTOR_RETRIEVER is not None else Retriever(TRIPLES)
+RETRIEVAL_MODE = "vector" if VECTOR_RETRIEVER is not None else "keyword"
 DEGREE = entity_degree(TRIPLES)
 DEMO_DIR = ROOT / "demo"
 
@@ -44,6 +49,8 @@ def graph_payload() -> dict:
             "entities": stats["entities"],
             "relations": stats["relations"],
             "relation_counts": stats["relation_counts"],
+            "retrieval_mode": RETRIEVAL_MODE,
+            "retrieval_threshold": getattr(VECTOR_RETRIEVER, "threshold", None),
         },
     }
 
@@ -69,7 +76,8 @@ class Handler(BaseHTTPRequestHandler):
         elif parsed.path == "/api/graph":
             self._send(200, json.dumps(graph_payload(), ensure_ascii=False).encode("utf-8"), "application/json; charset=utf-8")
         elif parsed.path == "/api/health":
-            self._send(200, b'{"status":"ok","mode":"offline-retrieval"}', "application/json")
+            payload = {"status": "ok", "mode": f"offline-{RETRIEVAL_MODE}"}
+            self._send(200, json.dumps(payload).encode("utf-8"), "application/json")
         elif parsed.path == "/api/ask":
             q = parse_qs(parsed.query).get("q", [""])[0].strip()
             if not q:
@@ -78,7 +86,10 @@ class Handler(BaseHTTPRequestHandler):
             if len(q) > 200:
                 self._send(400, json.dumps({"error": "问题过长，最多 200 字符"}, ensure_ascii=False).encode("utf-8"), "application/json; charset=utf-8")
                 return
-            result = RETRIEVER.ask(q)
+            if isinstance(RETRIEVER, Retriever):
+                result = RETRIEVER.ask(q, top_k=5, max_triples=5)
+            else:
+                result = RETRIEVER.ask(q, top_k=5)
             self._send(200, json.dumps(result, ensure_ascii=False).encode("utf-8"), "application/json; charset=utf-8")
         else:
             self._send(404, b'{"error":"not found"}', "application/json")
@@ -91,7 +102,11 @@ def main() -> None:
     args = parser.parse_args()
     server = ThreadingHTTPServer((args.host, args.port), Handler)
     print(f"Offline KG-RAG evidence explorer: http://{args.host}:{args.port}")
-    print("Mode: retrieval only from the saved 76 triples; no LLM generation.")
+    print(f"Mode: offline-{RETRIEVAL_MODE}; retrieval only; no LLM generation.")
+    if VECTOR_RETRIEVER is None:
+        print(f"Vector fallback: {VECTOR_FALLBACK_REASON}")
+    else:
+        print(f"Vector model: {VECTOR_RETRIEVER.model_name}; threshold={VECTOR_RETRIEVER.threshold:.2f}")
     try:
         server.serve_forever()
     except KeyboardInterrupt:

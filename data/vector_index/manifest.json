@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-29T16:37:54.291704+00:00",
+  "model_name": "BAAI/bge-small-zh-v1.5",
+  "model_config_sha256": "3853a7979202c348751b753e36f579c41d8da7d36af617d3d907e1fc9b441f2a",
+  "source_triples_sha256": "5947ecf6027f48d62938cc7286530107cac023ddc5448e9eddf72d73d7f03e74",
+  "count": 76,
+  "dimension": 512,
+  "dtype": "float32",
+  "normalized": true,
+  "similarity": "cosine = dot product of normalized vectors",
+  "index_file": "triple_embeddings.npy",
+  "index_sha256": "564c63fce6cb27ebfda970011c3f2c78e6c2f24051e9888ceb25daed4b42f171"
+}

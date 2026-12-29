@@ -1,0 +1,182 @@
+[
+  {
+    "id": "E01",
+    "type": "exact",
+    "question": "激光经纬仪有什么用途？",
+    "expected_indices": [19, 20, 21, 40, 68, 74]
+  },
+  {
+    "id": "E02",
+    "type": "exact",
+    "question": "船台定位基准包含哪些基准线？",
+    "expected_indices": [24, 25, 26]
+  },
+  {
+    "id": "E03",
+    "type": "exact",
+    "question": "定位基准标志包括哪些？",
+    "expected_indices": [8, 9, 10]
+  },
+  {
+    "id": "E04",
+    "type": "exact",
+    "question": "脚手架和作业台车包括哪些脚手架类型？",
+    "expected_indices": [12, 13]
+  },
+  {
+    "id": "E05",
+    "type": "exact",
+    "question": "墩木包含哪些类型？",
+    "expected_indices": [15, 16]
+  },
+  {
+    "id": "E06",
+    "type": "exact",
+    "question": "横舱壁施工会用到哪些工具？",
+    "expected_indices": [45, 46]
+  },
+  {
+    "id": "E07",
+    "type": "exact",
+    "question": "合拢工艺会用到哪些设备或仪器？",
+    "expected_indices": [37, 40]
+  },
+  {
+    "id": "E08",
+    "type": "exact",
+    "question": "定位焊工艺有什么作用？",
+    "expected_indices": [42]
+  },
+  {
+    "id": "E09",
+    "type": "exact",
+    "question": "套割有什么作用？",
+    "expected_indices": [56]
+  },
+  {
+    "id": "E10",
+    "type": "exact",
+    "question": "分段余量画线切割的间距是多少？",
+    "expected_indices": [75]
+  },
+  {
+    "id": "P01",
+    "type": "paraphrase",
+    "question": "校准船台基准线的光学仪器有哪些？",
+    "expected_indices": [19, 20, 21]
+  },
+  {
+    "id": "P02",
+    "type": "paraphrase",
+    "question": "在船台上确定船体位置时，需要先测设出哪些基准线？",
+    "expected_indices": [24, 25, 26]
+  },
+  {
+    "id": "P03",
+    "type": "paraphrase",
+    "question": "船体装配中，用来支承船底的木墩有哪些种类？",
+    "expected_indices": [15, 16]
+  },
+  {
+    "id": "P04",
+    "type": "paraphrase",
+    "question": "哪种舷侧结构会使用手拉葫芦？",
+    "expected_indices": [53]
+  },
+  {
+    "id": "P05",
+    "type": "paraphrase",
+    "question": "哪些环节会用到顶升船体构件的液压设备？",
+    "expected_indices": [37, 46]
+  },
+  {
+    "id": "P06",
+    "type": "paraphrase",
+    "question": "为了让舱壁中心线不偏，允许的误差是多少？",
+    "expected_indices": [47]
+  },
+  {
+    "id": "P07",
+    "type": "paraphrase",
+    "question": "装配下甲板时可以用哪些临时支撑结构？",
+    "expected_indices": [64]
+  },
+  {
+    "id": "P08",
+    "type": "paraphrase",
+    "question": "上甲板合拢时，松紧螺丝用于什么？",
+    "expected_indices": [65]
+  },
+  {
+    "id": "P09",
+    "type": "paraphrase",
+    "question": "艇体下段就位时会用到哪些测量工具？",
+    "expected_indices": [73, 74]
+  },
+  {
+    "id": "P10",
+    "type": "paraphrase",
+    "question": "怎样减少定位焊阶段出现的焊接变形？",
+    "expected_indices": [42]
+  },
+  {
+    "id": "P11",
+    "type": "paraphrase",
+    "question": "总段焊接时采用什么施焊方式？",
+    "expected_indices": [70]
+  },
+  {
+    "id": "P12",
+    "type": "paraphrase",
+    "question": "在船台上组装甲板分段时，它位于何处？",
+    "expected_indices": [63]
+  },
+  {
+    "id": "U01",
+    "type": "unanswerable",
+    "question": "火星土壤的pH值是多少？",
+    "expected_indices": []
+  },
+  {
+    "id": "U02",
+    "type": "unanswerable",
+    "question": "船体钢板焊接电流应该设置为多少安培？",
+    "expected_indices": []
+  },
+  {
+    "id": "U03",
+    "type": "unanswerable",
+    "question": "船用钢板的屈服强度最低是多少MPa？",
+    "expected_indices": []
+  },
+  {
+    "id": "U04",
+    "type": "unanswerable",
+    "question": "船体涂装完成后需要等待多长时间才能下水？",
+    "expected_indices": []
+  },
+  {
+    "id": "U05",
+    "type": "unanswerable",
+    "question": "舾装阶段电缆桥架应如何布置？",
+    "expected_indices": []
+  },
+  {
+    "id": "U06",
+    "type": "unanswerable",
+    "question": "船用主机的额定功率是多少千瓦？",
+    "expected_indices": []
+  },
+  {
+    "id": "U07",
+    "type": "unanswerable",
+    "question": "船厂焊工的高温补贴标准是多少？",
+    "expected_indices": []
+  },
+  {
+    "id": "U08",
+    "type": "unanswerable",
+    "question": "集装箱船最多可以装载多少个标准箱？",
+    "expected_indices": []
+  }
+]
