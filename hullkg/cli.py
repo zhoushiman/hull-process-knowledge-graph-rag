@@ -5,7 +5,7 @@ import argparse
 import json
 import sys
 
-from .data import graph_stats, load_triples
+from .data import graph_stats, load_runtime_triples
 from .prompting import readable_triple
 from .retrieval import Retriever
 from .vector_retrieval import (
@@ -35,7 +35,7 @@ def main() -> None:
         help="向量最高分低于该阈值时拒答，默认 0.65",
     )
     args = parser.parse_args()
-    triples = load_triples()
+    triples = load_runtime_triples()
     if args.stats:
         print(json.dumps(graph_stats(triples), ensure_ascii=False, indent=2))
         return

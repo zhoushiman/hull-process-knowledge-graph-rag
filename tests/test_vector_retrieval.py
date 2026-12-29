@@ -80,7 +80,7 @@ class VectorRetrieverTests(unittest.TestCase):
         self.assertIn("未找到向量索引清单", reason)
 
     def test_default_threshold_matches_evaluation_decision(self):
-        self.assertEqual(DEFAULT_MIN_SCORE, 0.65)
+        self.assertEqual(DEFAULT_MIN_SCORE, 0.67)
 
 
 if __name__ == "__main__":

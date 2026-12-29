@@ -18,11 +18,11 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from hullkg.data import RELATION_LABELS, entity_degree, graph_stats, load_triples  # noqa: E402
+from hullkg.data import RELATION_LABELS, entity_degree, graph_stats, load_runtime_triples  # noqa: E402
 from hullkg.retrieval import Retriever  # noqa: E402
 from hullkg.vector_retrieval import try_load_vector_retriever  # noqa: E402
 
-TRIPLES = load_triples()
+TRIPLES = load_runtime_triples()
 VECTOR_RETRIEVER, VECTOR_FALLBACK_REASON = try_load_vector_retriever(TRIPLES)
 RETRIEVER = VECTOR_RETRIEVER if VECTOR_RETRIEVER is not None else Retriever(TRIPLES)
 RETRIEVAL_MODE = "vector" if VECTOR_RETRIEVER is not None else "keyword"

@@ -14,11 +14,11 @@ from typing import Any
 from .data import load_triples
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA_FILE = ROOT / "data" / "kg_triples_multi_agent.json"
+DATA_FILE = ROOT / "data" / "kg_triples_reviewed.json"
 INDEX_DIR = ROOT / "data" / "vector_index"
 MODEL_DIR = ROOT / "models" / "bge-small-zh-v1.5"
 DEFAULT_TOP_K = 5
-DEFAULT_MIN_SCORE = 0.65
+DEFAULT_MIN_SCORE = 0.67
 
 
 class VectorRetrievalUnavailable(RuntimeError):

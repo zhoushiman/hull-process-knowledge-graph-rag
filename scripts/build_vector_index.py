@@ -7,7 +7,7 @@ import numpy as np
 from sentence_transformers import SentenceTransformer
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA_FILE = ROOT / "data" / "kg_triples_multi_agent.json"
+DATA_FILE = ROOT / "data" / "kg_triples_reviewed.json"
 MODEL_DIR = ROOT / "models" / "bge-small-zh-v1.5"
 INDEX_DIR = ROOT / "data" / "vector_index"
 

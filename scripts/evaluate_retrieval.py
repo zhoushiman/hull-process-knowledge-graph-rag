@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT))
 
 from hullkg.retrieval import Retriever
 
-DATA_FILE = ROOT / "data" / "kg_triples_multi_agent.json"
+DATA_FILE = ROOT / "data" / "kg_triples_reviewed.json"
 EVAL_FILE = ROOT / "data" / "retrieval_eval.json"
 INDEX_DIR = ROOT / "data" / "vector_index"
 MODEL_DIR = ROOT / "models" / "bge-small-zh-v1.5"
@@ -81,12 +81,13 @@ def mean_metrics(rows, name, subset):
 
 def main():
     triples, cases, vectors, model, index_to_key = load_resources()
+    id_to_pos = {t.get("triple_id"): i for i, t in enumerate(triples)}
     retriever = Retriever(triples)
     records = []
 
     for case in cases:
         q = case["question"]
-        expected = case["expected_indices"]
+        expected = [id_to_pos[i] for i in case["expected_ids"]]
         kw_rank = keyword_ranking(retriever, q, len(triples), index_to_key)
 
         qvec = model.encode(

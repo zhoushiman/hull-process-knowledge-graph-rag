@@ -8,6 +8,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DATA = ROOT / "data" / "kg_triples_multi_agent.json"
+REVIEWED_DATA = ROOT / "data" / "kg_triples_reviewed.json"
 
 RELATION_LABELS = {
     "composes": "组成 / 包含",
@@ -17,6 +18,11 @@ RELATION_LABELS = {
     "located_at": "位于",
     "performs": "执行 / 实现",
 }
+
+
+def load_runtime_triples() -> list[dict[str, Any]]:
+    """Runtime uses curated data when present; raw extraction stays the baseline."""
+    return load_triples(REVIEWED_DATA if REVIEWED_DATA.exists() else DEFAULT_DATA)
 
 
 def load_triples(path: str | Path = DEFAULT_DATA) -> list[dict[str, Any]]:

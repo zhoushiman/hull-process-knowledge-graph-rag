@@ -1,0 +1,426 @@
+[
+  {
+    "triple_id": "T0000",
+    "source_index": 0,
+    "head": "船台",
+    "relation": "uses",
+    "tail": "大型吊车",
+    "confidence": 0.9
+  },
+  {
+    "triple_id": "T0001",
+    "source_index": 1,
+    "head": "船台",
+    "relation": "uses",
+    "tail": "焊接电源设备",
+    "confidence": 0.9
+  },
+  {
+    "triple_id": "T0002",
+    "source_index": 2,
+    "head": "船台",
+    "relation": "uses",
+    "tail": "各种能源供应设施",
+    "confidence": 0.9
+  },
+  {
+    "triple_id": "T0007",
+    "source_index": 7,
+    "head": "纵向倾斜船台和造船坞中的工艺装备",
+    "relation": "composes",
+    "tail": "定位基准标志",
+    "confidence": 0.9
+  },
+  {
+    "triple_id": "T0008",
+    "source_index": 8,
+    "head": "定位基准标志",
+    "relation": "composes",
+    "tail": "中心线槽钢",
+    "confidence": 0.9
+  },
+  {
+    "triple_id": "T0009",
+    "source_index": 9,
+    "head": "定位基准标志",
+    "relation": "composes",
+    "tail": "基线标杆",
+    "confidence": 0.9
+  },
+  {
+    "triple_id": "T0010",
+    "source_index": 10,
+    "head": "定位基准标志",
+    "relation": "composes",
+    "tail": "高度标杆",
+    "confidence": 0.9
+  },
+  {
+    "triple_id": "T0011",
+    "source_index": 11,
+    "head": "船台拉桩",
+    "relation": "composes",
+    "tail": "预埋槽钢",
+    "confidence": 0.8
+  },
+  {
+    "triple_id": "T0012",
+    "source_index": 12,
+    "head": "脚手架和作业台车",
+    "relation": "composes",
+    "tail": "固定式脚手架",
+    "confidence": 0.9
+  },
+  {
+    "triple_id": "T0013",
+    "source_index": 13,
+    "head": "脚手架和作业台车",
+    "relation": "composes",
+    "tail": "可调式脚手架",
+    "confidence": 0.9
+  },
+  {
+    "triple_id": "T0015",
+    "source_index": 15,
+    "head": "墩木",
+    "relation": "composes",
+    "tail": "龙骨墩",
+    "confidence": 0.9
+  },
+  {
+    "triple_id": "T0016",
+    "source_index": 16,
+    "head": "墩木",
+    "relation": "composes",
+    "tail": "边墩",
+    "confidence": 0.9
+  },
+  {
+    "triple_id": "T0017",
+    "source_index": 17,
+    "head": "分段",
+    "relation": "composes",
+    "tail": "结构装配焊接分段",
+    "confidence": 0.9
+  },
+  {
+    "triple_id": "T0019",
+    "source_index": 19,
+    "head": "船台中心线",
+    "relation": "uses",
+    "tail": "激光经纬仪",
+    "confidence": 0.9
+  },
+  {
+    "triple_id": "T0020",
+    "source_index": 20,
+    "head": "肋骨检验线",
+    "relation": "uses",
+    "tail": "激光经纬仪",
+    "confidence": 0.9
+  },
+  {
+    "triple_id": "T0021",
+    "source_index": 21,
+    "head": "船底基准线",
+    "relation": "uses",
+    "tail": "激光经纬仪",
+    "confidence": 0.9
+  },
+  {
+    "triple_id": "T0022",
+    "source_index": 22,
+    "head": "临时加强",
+    "relation": "requires",
+    "tail": "结构特点和受力情况",
+    "confidence": 0.8
+  },
+  {
+    "triple_id": "T0023",
+    "source_index": 23,
+    "head": "临时支撑材料",
+    "relation": "composes",
+    "tail": "废旧钢板和型钢",
+    "confidence": 0.7
+  },
+  {
+    "triple_id": "T0024",
+    "source_index": 24,
+    "head": "船台定位基准",
+    "relation": "composes",
+    "tail": "船台中心线",
+    "confidence": 0.85
+  },
+  {
+    "triple_id": "T0025",
+    "source_index": 25,
+    "head": "船台定位基准",
+    "relation": "composes",
+    "tail": "船台半宽线",
+    "confidence": 0.85
+  },
+  {
+    "triple_id": "T0026",
+    "source_index": 26,
+    "head": "船台定位基准",
+    "relation": "composes",
+    "tail": "肋骨检验线",
+    "confidence": 0.85
+  },
+  {
+    "triple_id": "T0027",
+    "source_index": 27,
+    "head": "船体总装程序图",
+    "relation": "composes",
+    "tail": "船台总合拢阶段",
+    "confidence": 0.9
+  },
+  {
+    "triple_id": "T0029",
+    "source_index": 29,
+    "head": "深化分段划分图",
+    "relation": "composes",
+    "tail": "分段吊装顺序",
+    "confidence": 0.85
+  },
+  {
+    "triple_id": "T0030",
+    "source_index": 30,
+    "head": "深化分段划分图",
+    "relation": "connects_to",
+    "tail": "分段边缘余量及切割时机",
+    "confidence": 0.75
+  },
+  {
+    "triple_id": "T0031",
+    "source_index": 31,
+    "head": "基准段",
+    "relation": "connects_to",
+    "tail": "吊装程序",
+    "confidence": 0.9
+  },
+  {
+    "triple_id": "T0034",
+    "source_index": 34,
+    "head": "船台合拢",
+    "relation": "requires",
+    "tail": "船台吊装程序",
+    "confidence": 0.9
+  },
+  {
+    "triple_id": "T0035",
+    "source_index": 35,
+    "head": "基准分段",
+    "relation": "located_at",
+    "tail": "船台",
+    "confidence": 0.9
+  },
+  {
+    "triple_id": "T0036",
+    "source_index": 36,
+    "head": "底部分段合拢工艺",
+    "relation": "composes",
+    "tail": "定位步骤",
+    "confidence": 0.8
+  },
+  {
+    "triple_id": "T0037",
+    "source_index": 37,
+    "head": "合拢工艺",
+    "relation": "uses",
+    "tail": "液压千斤顶",
+    "confidence": 0.85
+  },
+  {
+    "triple_id": "T0038",
+    "source_index": 38,
+    "head": "定位步骤",
+    "relation": "performs",
+    "tail": "调整分段位置",
+    "confidence": 0.75
+  },
+  {
+    "triple_id": "T0039",
+    "source_index": 39,
+    "head": "精度要求",
+    "relation": "requires",
+    "tail": "方向分段误差≤4mm",
+    "confidence": 0.9
+  },
+  {
+    "triple_id": "T0040",
+    "source_index": 40,
+    "head": "合拢工艺",
+    "relation": "uses",
+    "tail": "激光经纬仪",
+    "confidence": 0.8
+  },
+  {
+    "triple_id": "T0041",
+    "source_index": 41,
+    "head": "分段合拢",
+    "relation": "connects_to",
+    "tail": "纵向对合线",
+    "confidence": 0.7
+  },
+  {
+    "triple_id": "T0042",
+    "source_index": 42,
+    "head": "定位焊工艺",
+    "relation": "performs",
+    "tail": "控制焊接变形",
+    "confidence": 0.75
+  },
+  {
+    "triple_id": "T0045",
+    "source_index": 45,
+    "head": "横舱壁",
+    "relation": "uses",
+    "tail": "悬线锤",
+    "confidence": 0.9
+  },
+  {
+    "triple_id": "T0046",
+    "source_index": 46,
+    "head": "横舱壁",
+    "relation": "uses",
+    "tail": "液压千斤顶",
+    "confidence": 0.9
+  },
+  {
+    "triple_id": "T0047",
+    "source_index": 47,
+    "head": "横舱壁",
+    "relation": "requires",
+    "tail": "中心线偏差不超过2 mm",
+    "confidence": 0.7
+  },
+  {
+    "triple_id": "T0048",
+    "source_index": 48,
+    "head": "定位焊",
+    "relation": "located_at",
+    "tail": "舱壁与内底板",
+    "confidence": 0.8
+  },
+  {
+    "triple_id": "T0050",
+    "source_index": 50,
+    "head": "舷侧分段",
+    "relation": "uses",
+    "tail": "松紧螺丝",
+    "confidence": 0.9
+  },
+  {
+    "triple_id": "T0051",
+    "source_index": 51,
+    "head": "舷侧分段",
+    "relation": "connects_to",
+    "tail": "底部分段",
+    "confidence": 0.9
+  },
+  {
+    "triple_id": "T0053",
+    "source_index": 53,
+    "head": "舷侧分段",
+    "relation": "uses",
+    "tail": "葫芦",
+    "confidence": 0.9
+  },
+  {
+    "triple_id": "T0055",
+    "source_index": 55,
+    "head": "舷侧分段",
+    "relation": "connects_to",
+    "tail": "横舱壁",
+    "confidence": 0.9
+  },
+  {
+    "triple_id": "T0056",
+    "source_index": 56,
+    "head": "套割",
+    "relation": "performs",
+    "tail": "分段切割",
+    "confidence": 0.9
+  },
+  {
+    "triple_id": "T0058",
+    "source_index": 58,
+    "head": "舷侧分段",
+    "relation": "uses",
+    "tail": "水平标杆",
+    "confidence": 0.8
+  },
+  {
+    "triple_id": "T0060",
+    "source_index": 60,
+    "head": "船台合拢",
+    "relation": "performs",
+    "tail": "精度要求",
+    "confidence": 0.8
+  },
+  {
+    "triple_id": "T0061",
+    "source_index": 61,
+    "head": "甲板分段",
+    "relation": "uses",
+    "tail": "松紧螺丝",
+    "confidence": 0.9
+  },
+  {
+    "triple_id": "T0062",
+    "source_index": 62,
+    "head": "定位焊",
+    "relation": "uses",
+    "tail": "马板和铁楔",
+    "confidence": 0.8
+  },
+  {
+    "triple_id": "T0063",
+    "source_index": 63,
+    "head": "甲板分段",
+    "relation": "located_at",
+    "tail": "船台",
+    "confidence": 0.9
+  },
+  {
+    "triple_id": "T0064",
+    "source_index": 64,
+    "head": "下甲板合拢",
+    "relation": "requires",
+    "tail": "假舱壁或支承槽钢",
+    "confidence": 0.7
+  },
+  {
+    "triple_id": "T0065",
+    "source_index": 65,
+    "head": "上甲板合拢",
+    "relation": "connects_to",
+    "tail": "松紧螺丝调整",
+    "confidence": 0.8
+  },
+  {
+    "triple_id": "T0068",
+    "source_index": 68,
+    "head": "总段定位",
+    "relation": "uses",
+    "tail": "激光经纬仪",
+    "confidence": 0.9
+  },
+  {
+    "triple_id": "T0069",
+    "source_index": 69,
+    "head": "总段定位",
+    "relation": "uses",
+    "tail": "水平软管",
+    "confidence": 0.9
+  },
+  {
+    "triple_id": "T0070",
+    "source_index": 70,
+    "head": "总段焊接",
+    "relation": "performs",
+    "tail": "对称焊接",
+    "confidence": 0.8
+  }
+]

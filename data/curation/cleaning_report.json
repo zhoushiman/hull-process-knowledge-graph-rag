@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-29T18:07:36.112360+00:00",
+  "policy": "conservative semantic curation based on relation-type consistency and name reliability; no original textbook text was available, so no unverifiable renames were invented",
+  "source_file": "data/kg_triples_multi_agent.json",
+  "source_sha256": "5947ecf6027f48d62938cc7286530107cac023ddc5448e9eddf72d73d7f03e74",
+  "reviewed_file": "data/kg_triples_reviewed.json",
+  "reviewed_sha256": "48fb21d862a014026ea2216f3df92be70c1f457678954808f40ef1aaf4bb6756",
+  "counts": {
+    "raw": 76,
+    "kept": 52,
+    "fixed": 1,
+    "quarantined": 23,
+    "included_in_reviewed": 53
+  },
+  "changes": [
+    {
+      "triple_id": "T0001",
+      "action": "fixed",
+      "before": {
+        "head": "船台",
+        "relation": "uses",
+        "tail": "煤接电源设备",
+        "confidence": 0.9
+      },
+      "after": {
+        "triple_id": "T0001",
+        "source_index": 1,
+        "head": "船台",
+        "relation": "uses",
+        "tail": "焊接电源设备",
+        "confidence": 0.9
+      },
+      "reason": "“煤接”为“焊接”的明显OCR错字；保留原关系与置信度"
+    }
+  ],
+  "quarantined": [
+    {
+      "triple_id": "T0003",
+      "issue_type": "relation_type",
+      "reason": "“总段建造”是建造方法，“机舱分段”是实体，composes 关系需原文确认"
+    },
+    {
+      "triple_id": "T0004",
+      "issue_type": "relation_type",
+      "reason": "“层式建造”与“底部分段”的组成关系需原文确认"
+    },
+    {
+      "triple_id": "T0005",
+      "issue_type": "relation_type",
+      "reason": "“塔式建造”与“基准段”的组成关系需原文确认"
+    },
+    {
+      "triple_id": "T0006",
+      "issue_type": "relation_type",
+      "reason": "“岛式建造”与“建造区”的组成关系需原文确认"
+    },
+    {
+      "triple_id": "T0014",
+      "issue_type": "relation_type",
+      "reason": "“作业台车 located_at 行走台车”不是清晰的位置关系"
+    },
+    {
+      "triple_id": "T0018",
+      "issue_type": "direction",
+      "reason": "“临时支撑 uses 分总段”的使用方向与语义需原文确认"
+    },
+    {
+      "triple_id": "T0028",
+      "issue_type": "direction",
+      "reason": "“分段划分图 uses 深化分段划分图”的层次方向需原文确认"
+    },
+    {
+      "triple_id": "T0032",
+      "issue_type": "relation_type",
+      "reason": "“底部分段 composes 舷侧分段”把并列的船体分段写成包含关系"
+    },
+    {
+      "triple_id": "T0033",
+      "issue_type": "ocr",
+      "reason": "“脑部立体分段”名称疑似OCR错误，未确认标准写法"
+    },
+    {
+      "triple_id": "T0043",
+      "issue_type": "ocr",
+      "reason": "“纵向缝合拢”名称疑似OCR错误，未确认标准写法"
+    },
+    {
+      "triple_id": "T0044",
+      "issue_type": "relation_type",
+      "reason": "“底部分段 composes 舱壁分段”的组成关系需原文确认"
+    },
+    {
+      "triple_id": "T0049",
+      "issue_type": "relation_type",
+      "reason": "“舷侧分段 composes 定位焊”把分段与工艺写成组成关系"
+    },
+    {
+      "triple_id": "T0052",
+      "issue_type": "relation_type",
+      "reason": "“定位焊 composes 假舱壁”把工艺与结构写成组成关系"
+    },
+    {
+      "triple_id": "T0054",
+      "issue_type": "relation_type",
+      "reason": "“余量画线 composes 马板”把工艺与工具写成组成关系"
+    },
+    {
+      "triple_id": "T0057",
+      "issue_type": "relation_type",
+      "reason": "“定位焊 requires 水平软管”关系类型可疑"
+    },
+    {
+      "triple_id": "T0059",
+      "issue_type": "relation_type",
+      "reason": "“甲板分段 composes 船台合拢”把分段与工序写成组成关系"
+    },
+    {
+      "triple_id": "T0066",
+      "issue_type": "relation_type",
+      "reason": "“甲板分段 composes 构架位置线”把实体与线写成组成关系"
+    },
+    {
+      "triple_id": "T0067",
+      "issue_type": "ocr",
+      "reason": "“脑舰段”名称疑似OCR错误，且 composes 关系可疑"
+    },
+    {
+      "triple_id": "T0071",
+      "issue_type": "ocr",
+      "reason": "“艄段合拢”名称疑似OCR错误，未确认是艏段或艉段"
+    },
+    {
+      "triple_id": "T0072",
+      "issue_type": "ocr",
+      "reason": "“艄段合拢”名称疑似OCR错误，未确认标准写法"
+    },
+    {
+      "triple_id": "T0073",
+      "issue_type": "ocr",
+      "reason": "“艇部下段定位”名称疑似OCR错误"
+    },
+    {
+      "triple_id": "T0074",
+      "issue_type": "ocr",
+      "reason": "“艇部下段定位”名称疑似OCR错误"
+    },
+    {
+      "triple_id": "T0075",
+      "issue_type": "relation_type",
+      "reason": "数值间距“50-100mm间距”不是位置，located_at 关系类型不成立"
+    }
+  ],
+  "evaluation_note": "retrieval_eval.json now uses stable triple_id. E10 and P09 were replaced because their original evidence T0075/T0073/T0074 were quarantined; E01 no longer expects T0074. Earlier 30-question raw-data metrics remain historical baseline only."
+}
