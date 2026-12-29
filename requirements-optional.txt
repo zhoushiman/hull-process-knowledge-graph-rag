@@ -1,0 +1,7 @@
+# The offline demo, CLI, and tests need only the Python 3.10+ standard library.
+# Optional: original keyword-retrieval tokenizer
+jieba==0.42.1
+# Optional for the openPangu notebook; install the PyTorch build matching your hardware.
+transformers==4.53.2
+tqdm
+# On Huawei Ascend, install torch_npu compatible with your CANN and PyTorch versions.

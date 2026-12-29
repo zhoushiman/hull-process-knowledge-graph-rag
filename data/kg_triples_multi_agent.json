@@ -1,0 +1,458 @@
+[
+  {
+    "head": "船台",
+    "relation": "uses",
+    "tail": "大型吊车",
+    "confidence": 0.9
+  },
+  {
+    "head": "船台",
+    "relation": "uses",
+    "tail": "煤接电源设备",
+    "confidence": 0.9
+  },
+  {
+    "head": "船台",
+    "relation": "uses",
+    "tail": "各种能源供应设施",
+    "confidence": 0.9
+  },
+  {
+    "head": "总段建造",
+    "relation": "composes",
+    "tail": "机舱分段",
+    "confidence": 0.9
+  },
+  {
+    "head": "层式建造",
+    "relation": "composes",
+    "tail": "底部分段",
+    "confidence": 0.9
+  },
+  {
+    "head": "塔式建造",
+    "relation": "composes",
+    "tail": "基准段",
+    "confidence": 0.9
+  },
+  {
+    "head": "岛式建造",
+    "relation": "composes",
+    "tail": "建造区",
+    "confidence": 0.9
+  },
+  {
+    "head": "纵向倾斜船台和造船坞中的工艺装备",
+    "relation": "composes",
+    "tail": "定位基准标志",
+    "confidence": 0.9
+  },
+  {
+    "head": "定位基准标志",
+    "relation": "composes",
+    "tail": "中心线槽钢",
+    "confidence": 0.9
+  },
+  {
+    "head": "定位基准标志",
+    "relation": "composes",
+    "tail": "基线标杆",
+    "confidence": 0.9
+  },
+  {
+    "head": "定位基准标志",
+    "relation": "composes",
+    "tail": "高度标杆",
+    "confidence": 0.9
+  },
+  {
+    "head": "船台拉桩",
+    "relation": "composes",
+    "tail": "预埋槽钢",
+    "confidence": 0.8
+  },
+  {
+    "head": "脚手架和作业台车",
+    "relation": "composes",
+    "tail": "固定式脚手架",
+    "confidence": 0.9
+  },
+  {
+    "head": "脚手架和作业台车",
+    "relation": "composes",
+    "tail": "可调式脚手架",
+    "confidence": 0.9
+  },
+  {
+    "head": "作业台车",
+    "relation": "located_at",
+    "tail": "行走台车",
+    "confidence": 0.8
+  },
+  {
+    "head": "墩木",
+    "relation": "composes",
+    "tail": "龙骨墩",
+    "confidence": 0.9
+  },
+  {
+    "head": "墩木",
+    "relation": "composes",
+    "tail": "边墩",
+    "confidence": 0.9
+  },
+  {
+    "head": "分段",
+    "relation": "composes",
+    "tail": "结构装配焊接分段",
+    "confidence": 0.9
+  },
+  {
+    "head": "临时支撑",
+    "relation": "uses",
+    "tail": "分总段",
+    "confidence": 0.9
+  },
+  {
+    "head": "船台中心线",
+    "relation": "uses",
+    "tail": "激光经纬仪",
+    "confidence": 0.9
+  },
+  {
+    "head": "肋骨检验线",
+    "relation": "uses",
+    "tail": "激光经纬仪",
+    "confidence": 0.9
+  },
+  {
+    "head": "船底基准线",
+    "relation": "uses",
+    "tail": "激光经纬仪",
+    "confidence": 0.9
+  },
+  {
+    "head": "临时加强",
+    "relation": "requires",
+    "tail": "结构特点和受力情况",
+    "confidence": 0.8
+  },
+  {
+    "head": "临时支撑材料",
+    "relation": "composes",
+    "tail": "废旧钢板和型钢",
+    "confidence": 0.7
+  },
+  {
+    "head": "船台定位基准",
+    "relation": "composes",
+    "tail": "船台中心线",
+    "confidence": 0.85
+  },
+  {
+    "head": "船台定位基准",
+    "relation": "composes",
+    "tail": "船台半宽线",
+    "confidence": 0.85
+  },
+  {
+    "head": "船台定位基准",
+    "relation": "composes",
+    "tail": "肋骨检验线",
+    "confidence": 0.85
+  },
+  {
+    "head": "船体总装程序图",
+    "relation": "composes",
+    "tail": "船台总合拢阶段",
+    "confidence": 0.9
+  },
+  {
+    "head": "分段划分图",
+    "relation": "uses",
+    "tail": "深化分段划分图",
+    "confidence": 0.8
+  },
+  {
+    "head": "深化分段划分图",
+    "relation": "composes",
+    "tail": "分段吊装顺序",
+    "confidence": 0.85
+  },
+  {
+    "head": "深化分段划分图",
+    "relation": "connects_to",
+    "tail": "分段边缘余量及切割时机",
+    "confidence": 0.75
+  },
+  {
+    "head": "基准段",
+    "relation": "connects_to",
+    "tail": "吊装程序",
+    "confidence": 0.9
+  },
+  {
+    "head": "底部分段",
+    "relation": "composes",
+    "tail": "舷侧分段",
+    "confidence": 0.85
+  },
+  {
+    "head": "脑部立体分段",
+    "relation": "connects_to",
+    "tail": "吊装顺序",
+    "confidence": 0.75
+  },
+  {
+    "head": "船台合拢",
+    "relation": "requires",
+    "tail": "船台吊装程序",
+    "confidence": 0.9
+  },
+  {
+    "head": "基准分段",
+    "relation": "located_at",
+    "tail": "船台",
+    "confidence": 0.9
+  },
+  {
+    "head": "底部分段合拢工艺",
+    "relation": "composes",
+    "tail": "定位步骤",
+    "confidence": 0.8
+  },
+  {
+    "head": "合拢工艺",
+    "relation": "uses",
+    "tail": "液压千斤顶",
+    "confidence": 0.85
+  },
+  {
+    "head": "定位步骤",
+    "relation": "performs",
+    "tail": "调整分段位置",
+    "confidence": 0.75
+  },
+  {
+    "head": "精度要求",
+    "relation": "requires",
+    "tail": "方向分段误差≤4mm",
+    "confidence": 0.9
+  },
+  {
+    "head": "合拢工艺",
+    "relation": "uses",
+    "tail": "激光经纬仪",
+    "confidence": 0.8
+  },
+  {
+    "head": "分段合拢",
+    "relation": "connects_to",
+    "tail": "纵向对合线",
+    "confidence": 0.7
+  },
+  {
+    "head": "定位焊工艺",
+    "relation": "performs",
+    "tail": "控制焊接变形",
+    "confidence": 0.75
+  },
+  {
+    "head": "纵向缝合拢",
+    "relation": "composes",
+    "tail": "临时连接措施",
+    "confidence": 0.65
+  },
+  {
+    "head": "底部分段",
+    "relation": "composes",
+    "tail": "舱壁分段",
+    "confidence": 0.9
+  },
+  {
+    "head": "横舱壁",
+    "relation": "uses",
+    "tail": "悬线锤",
+    "confidence": 0.9
+  },
+  {
+    "head": "横舱壁",
+    "relation": "uses",
+    "tail": "液压千斤顶",
+    "confidence": 0.9
+  },
+  {
+    "head": "横舱壁",
+    "relation": "requires",
+    "tail": "中心线偏差不超过2 mm",
+    "confidence": 0.7
+  },
+  {
+    "head": "定位焊",
+    "relation": "located_at",
+    "tail": "舱壁与内底板",
+    "confidence": 0.8
+  },
+  {
+    "head": "舷侧分段",
+    "relation": "composes",
+    "tail": "定位焊",
+    "confidence": 0.9
+  },
+  {
+    "head": "舷侧分段",
+    "relation": "uses",
+    "tail": "松紧螺丝",
+    "confidence": 0.9
+  },
+  {
+    "head": "舷侧分段",
+    "relation": "connects_to",
+    "tail": "底部分段",
+    "confidence": 0.9
+  },
+  {
+    "head": "定位焊",
+    "relation": "composes",
+    "tail": "假舱壁",
+    "confidence": 0.9
+  },
+  {
+    "head": "舷侧分段",
+    "relation": "uses",
+    "tail": "葫芦",
+    "confidence": 0.9
+  },
+  {
+    "head": "余量画线",
+    "relation": "composes",
+    "tail": "马板",
+    "confidence": 0.9
+  },
+  {
+    "head": "舷侧分段",
+    "relation": "connects_to",
+    "tail": "横舱壁",
+    "confidence": 0.9
+  },
+  {
+    "head": "套割",
+    "relation": "performs",
+    "tail": "分段切割",
+    "confidence": 0.9
+  },
+  {
+    "head": "定位焊",
+    "relation": "requires",
+    "tail": "水平软管",
+    "confidence": 0.8
+  },
+  {
+    "head": "舷侧分段",
+    "relation": "uses",
+    "tail": "水平标杆",
+    "confidence": 0.8
+  },
+  {
+    "head": "甲板分段",
+    "relation": "composes",
+    "tail": "船台合拢",
+    "confidence": 0.9
+  },
+  {
+    "head": "船台合拢",
+    "relation": "performs",
+    "tail": "精度要求",
+    "confidence": 0.8
+  },
+  {
+    "head": "甲板分段",
+    "relation": "uses",
+    "tail": "松紧螺丝",
+    "confidence": 0.9
+  },
+  {
+    "head": "定位焊",
+    "relation": "uses",
+    "tail": "马板和铁楔",
+    "confidence": 0.8
+  },
+  {
+    "head": "甲板分段",
+    "relation": "located_at",
+    "tail": "船台",
+    "confidence": 0.9
+  },
+  {
+    "head": "下甲板合拢",
+    "relation": "requires",
+    "tail": "假舱壁或支承槽钢",
+    "confidence": 0.7
+  },
+  {
+    "head": "上甲板合拢",
+    "relation": "connects_to",
+    "tail": "松紧螺丝调整",
+    "confidence": 0.8
+  },
+  {
+    "head": "甲板分段",
+    "relation": "composes",
+    "tail": "构架位置线",
+    "confidence": 0.7
+  },
+  {
+    "head": "脑舰段",
+    "relation": "composes",
+    "tail": "船台合拢",
+    "confidence": 0.9
+  },
+  {
+    "head": "总段定位",
+    "relation": "uses",
+    "tail": "激光经纬仪",
+    "confidence": 0.9
+  },
+  {
+    "head": "总段定位",
+    "relation": "uses",
+    "tail": "水平软管",
+    "confidence": 0.9
+  },
+  {
+    "head": "总段焊接",
+    "relation": "performs",
+    "tail": "对称焊接",
+    "confidence": 0.8
+  },
+  {
+    "head": "艄段合拢",
+    "relation": "composes",
+    "tail": "二次定位",
+    "confidence": 0.9
+  },
+  {
+    "head": "艄段合拢",
+    "relation": "requires",
+    "tail": "松紧螺丝",
+    "confidence": 0.9
+  },
+  {
+    "head": "艇部下段定位",
+    "relation": "uses",
+    "tail": "悬线锤",
+    "confidence": 0.9
+  },
+  {
+    "head": "艇部下段定位",
+    "relation": "uses",
+    "tail": "激光经纬仪",
+    "confidence": 0.9
+  },
+  {
+    "head": "分段余量画线切割",
+    "relation": "located_at",
+    "tail": "50-100mm间距",
+    "confidence": 0.8
+  }
+]

@@ -1,0 +1,104 @@
+"""零依赖离线演示：静态图谱 + 实体召回证据，不调用大模型。
+
+Run:  python demo\\demo_server.py
+Open: http://127.0.0.1:18200
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import parse_qs, urlparse
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from hullkg.data import RELATION_LABELS, entity_degree, graph_stats, load_triples  # noqa: E402
+from hullkg.retrieval import Retriever  # noqa: E402
+
+TRIPLES = load_triples()
+RETRIEVER = Retriever(TRIPLES)
+DEGREE = entity_degree(TRIPLES)
+DEMO_DIR = ROOT / "demo"
+
+
+def graph_payload() -> dict:
+    stats = graph_stats(TRIPLES)
+    return {
+        "nodes": [{"id": e, "degree": DEGREE[e]} for e in stats["unique_entities"]],
+        "edges": [
+            {
+                "source": t["head"],
+                "target": t["tail"],
+                "relation": t["relation"],
+                "label": RELATION_LABELS.get(t["relation"], t["relation"]),
+                "confidence": t.get("confidence"),
+            }
+            for t in TRIPLES
+        ],
+        "stats": {
+            "triples": stats["triples"],
+            "entities": stats["entities"],
+            "relations": stats["relations"],
+            "relation_counts": stats["relation_counts"],
+        },
+    }
+
+
+class Handler(BaseHTTPRequestHandler):
+    server_version = "HullKG-Demo/1.0"
+
+    def log_message(self, fmt, *args):  # keep terminal output concise
+        print("[demo]", fmt % args)
+
+    def _send(self, status: int, body: bytes, content_type: str) -> None:
+        self.send_response(status)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_GET(self) -> None:  # noqa: N802
+        parsed = urlparse(self.path)
+        if parsed.path in ("/", "/index.html"):
+            self._send(200, (DEMO_DIR / "index.html").read_bytes(), "text/html; charset=utf-8")
+        elif parsed.path == "/api/graph":
+            self._send(200, json.dumps(graph_payload(), ensure_ascii=False).encode("utf-8"), "application/json; charset=utf-8")
+        elif parsed.path == "/api/health":
+            self._send(200, b'{"status":"ok","mode":"offline-retrieval"}', "application/json")
+        elif parsed.path == "/api/ask":
+            q = parse_qs(parsed.query).get("q", [""])[0].strip()
+            if not q:
+                self._send(400, json.dumps({"error": "缺少 q 参数"}, ensure_ascii=False).encode("utf-8"), "application/json; charset=utf-8")
+                return
+            if len(q) > 200:
+                self._send(400, json.dumps({"error": "问题过长，最多 200 字符"}, ensure_ascii=False).encode("utf-8"), "application/json; charset=utf-8")
+                return
+            result = RETRIEVER.ask(q)
+            self._send(200, json.dumps(result, ensure_ascii=False).encode("utf-8"), "application/json; charset=utf-8")
+        else:
+            self._send(404, b'{"error":"not found"}', "application/json")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="船体工艺知识图谱 · 零依赖离线检索演示")
+    parser.add_argument("--host", default="127.0.0.1")
+    parser.add_argument("--port", type=int, default=18200)
+    args = parser.parse_args()
+    server = ThreadingHTTPServer((args.host, args.port), Handler)
+    print(f"Offline KG-RAG evidence explorer: http://{args.host}:{args.port}")
+    print("Mode: retrieval only from the saved 76 triples; no LLM generation.")
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print("\nStopping demo server.")
+    finally:
+        server.server_close()
+
+
+if __name__ == "__main__":
+    main()
