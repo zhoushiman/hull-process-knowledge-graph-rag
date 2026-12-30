@@ -1,0 +1,1476 @@
+{
+  "summary": {
+    "model": "openpangu-2.1-pro",
+    "threshold": 0.67,
+    "max_answer_tokens": 512,
+    "total_questions": 30,
+    "answerable_questions": 22,
+    "unanswerable_questions": 8,
+    "retrieval_pass": 18,
+    "answers_generated": 18,
+    "model_refusals": 0,
+    "empty_answers": 0,
+    "answerable_coverage": 0.8182,
+    "citation_format_valid": 18,
+    "citation_format_valid_rate": 1.0,
+    "cited_expected_hits": 18,
+    "unanswerable_abstained": 8,
+    "unanswerable_false_trigger": 0,
+    "llm_calls": 18,
+    "prompt_tokens": 5533,
+    "completion_tokens": 632,
+    "total_tokens": 6165,
+    "generation_latency_ms_total": 24741,
+    "all_citations_expected": 18,
+    "citation_precision": 1.0
+  },
+  "results": [
+    {
+      "id": "E01",
+      "type": "exact",
+      "question": "激光经纬仪有什么用途？",
+      "expected_ids": [
+        "T0019",
+        "T0020",
+        "T0021",
+        "T0040",
+        "T0068",
+        "T0074"
+      ],
+      "retrieved_ids": [
+        "T0040",
+        "T0068",
+        "T0074",
+        "T0019",
+        "T0021"
+      ],
+      "retrieval_pass": true,
+      "top1_vector_score": 0.774198,
+      "abstained": false,
+      "answer_generated": true,
+      "model_refused": false,
+      "llm_called": true,
+      "citation_format_valid": true,
+      "citation_indices": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "invalid_citations": [],
+      "citations_present": true,
+      "cited_triple_ids": [
+        "T0040",
+        "T0068",
+        "T0074",
+        "T0019",
+        "T0021"
+      ],
+      "cited_expected_ids": [
+        "T0040",
+        "T0068",
+        "T0074",
+        "T0019",
+        "T0021"
+      ],
+      "answer": "结论：激光经纬仪用于合拢工艺、总段定位、艉部下段定位、船台中心线、船底基准线。\n\n引用三元组编号：[1][2][3][4][5]",
+      "generation": {
+        "status": "answered",
+        "model": "openpangu-2.1-pro",
+        "latency_ms": 1430,
+        "usage": {
+          "prompt_tokens": 298,
+          "total_tokens": 346,
+          "completion_tokens": 48
+        },
+        "finish_reason": "stop",
+        "citation_indices": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "invalid_citations": [],
+        "citations_present": true,
+        "cited_triple_ids": [
+          "T0040",
+          "T0068",
+          "T0074",
+          "T0019",
+          "T0021"
+        ]
+      }
+    },
+    {
+      "id": "E02",
+      "type": "exact",
+      "question": "船台定位基准包含哪些基准线？",
+      "expected_ids": [
+        "T0024",
+        "T0025",
+        "T0026"
+      ],
+      "retrieved_ids": [
+        "T0024",
+        "T0025",
+        "T0026",
+        "T0035",
+        "T0007"
+      ],
+      "retrieval_pass": true,
+      "top1_vector_score": 0.886536,
+      "abstained": false,
+      "answer_generated": true,
+      "model_refused": false,
+      "llm_called": true,
+      "citation_format_valid": true,
+      "citation_indices": [
+        1,
+        2,
+        3
+      ],
+      "invalid_citations": [],
+      "citations_present": true,
+      "cited_triple_ids": [
+        "T0024",
+        "T0025",
+        "T0026"
+      ],
+      "cited_expected_ids": [
+        "T0024",
+        "T0025",
+        "T0026"
+      ],
+      "answer": "结论：船台定位基准包含船台中心线、船台半宽线、肋骨检验线。\n\n引用三元组编号：[1][2][3]",
+      "generation": {
+        "status": "answered",
+        "model": "openpangu-2.1-pro",
+        "latency_ms": 1325,
+        "usage": {
+          "prompt_tokens": 317,
+          "total_tokens": 353,
+          "completion_tokens": 36
+        },
+        "finish_reason": "stop",
+        "citation_indices": [
+          1,
+          2,
+          3
+        ],
+        "invalid_citations": [],
+        "citations_present": true,
+        "cited_triple_ids": [
+          "T0024",
+          "T0025",
+          "T0026"
+        ]
+      }
+    },
+    {
+      "id": "E03",
+      "type": "exact",
+      "question": "定位基准标志包括哪些？",
+      "expected_ids": [
+        "T0008",
+        "T0009",
+        "T0010"
+      ],
+      "retrieved_ids": [
+        "T0009",
+        "T0010",
+        "T0008",
+        "T0007",
+        "T0026"
+      ],
+      "retrieval_pass": true,
+      "top1_vector_score": 0.880008,
+      "abstained": false,
+      "answer_generated": true,
+      "model_refused": false,
+      "llm_called": true,
+      "citation_format_valid": true,
+      "citation_indices": [
+        1,
+        2,
+        3
+      ],
+      "invalid_citations": [],
+      "citations_present": true,
+      "cited_triple_ids": [
+        "T0009",
+        "T0010",
+        "T0008"
+      ],
+      "cited_expected_ids": [
+        "T0009",
+        "T0010",
+        "T0008"
+      ],
+      "answer": "结论：定位基准标志包括基线标杆、高度标杆、中心线槽钢。\n\n引用三元组编号：[1][2][3]",
+      "generation": {
+        "status": "answered",
+        "model": "openpangu-2.1-pro",
+        "latency_ms": 1316,
+        "usage": {
+          "prompt_tokens": 308,
+          "total_tokens": 339,
+          "completion_tokens": 31
+        },
+        "finish_reason": "stop",
+        "citation_indices": [
+          1,
+          2,
+          3
+        ],
+        "invalid_citations": [],
+        "citations_present": true,
+        "cited_triple_ids": [
+          "T0009",
+          "T0010",
+          "T0008"
+        ]
+      }
+    },
+    {
+      "id": "E04",
+      "type": "exact",
+      "question": "脚手架和作业台车包括哪些脚手架类型？",
+      "expected_ids": [
+        "T0012",
+        "T0013"
+      ],
+      "retrieved_ids": [
+        "T0012",
+        "T0013",
+        "T0014",
+        "T0066",
+        "T0000"
+      ],
+      "retrieval_pass": true,
+      "top1_vector_score": 0.866719,
+      "abstained": false,
+      "answer_generated": true,
+      "model_refused": false,
+      "llm_called": true,
+      "citation_format_valid": true,
+      "citation_indices": [
+        1,
+        2
+      ],
+      "invalid_citations": [],
+      "citations_present": true,
+      "cited_triple_ids": [
+        "T0012",
+        "T0013"
+      ],
+      "cited_expected_ids": [
+        "T0012",
+        "T0013"
+      ],
+      "answer": "结论：脚手架和作业台车包括固定式脚手架和可调式脚手架。\n\n引用三元组：\n[1] 脚手架和作业台车 -[composes]-> 固定式脚手架（置信度 0.9）\n[2] 脚手架和作业台车 -[composes]-> 可调式脚手架（置信度 0.9）",
+      "generation": {
+        "status": "answered",
+        "model": "openpangu-2.1-pro",
+        "latency_ms": 1527,
+        "usage": {
+          "prompt_tokens": 307,
+          "total_tokens": 380,
+          "completion_tokens": 73
+        },
+        "finish_reason": "stop",
+        "citation_indices": [
+          1,
+          2
+        ],
+        "invalid_citations": [],
+        "citations_present": true,
+        "cited_triple_ids": [
+          "T0012",
+          "T0013"
+        ]
+      }
+    },
+    {
+      "id": "E05",
+      "type": "exact",
+      "question": "墩木包含哪些类型？",
+      "expected_ids": [
+        "T0015",
+        "T0016"
+      ],
+      "retrieved_ids": [
+        "T0016",
+        "T0015",
+        "T0023",
+        "T0062",
+        "T0004"
+      ],
+      "retrieval_pass": true,
+      "top1_vector_score": 0.79527,
+      "abstained": false,
+      "answer_generated": true,
+      "model_refused": false,
+      "llm_called": true,
+      "citation_format_valid": true,
+      "citation_indices": [
+        1,
+        2
+      ],
+      "invalid_citations": [],
+      "citations_present": true,
+      "cited_triple_ids": [
+        "T0016",
+        "T0015"
+      ],
+      "cited_expected_ids": [
+        "T0016",
+        "T0015"
+      ],
+      "answer": "结论：墩木包含边墩和龙骨墩。\n\n引用三元组编号：[1]、[2]",
+      "generation": {
+        "status": "answered",
+        "model": "openpangu-2.1-pro",
+        "latency_ms": 1373,
+        "usage": {
+          "prompt_tokens": 293,
+          "total_tokens": 317,
+          "completion_tokens": 24
+        },
+        "finish_reason": "stop",
+        "citation_indices": [
+          1,
+          2
+        ],
+        "invalid_citations": [],
+        "citations_present": true,
+        "cited_triple_ids": [
+          "T0016",
+          "T0015"
+        ]
+      }
+    },
+    {
+      "id": "E06",
+      "type": "exact",
+      "question": "横舱壁施工会用到哪些工具？",
+      "expected_ids": [
+        "T0045",
+        "T0046"
+      ],
+      "retrieved_ids": [
+        "T0045",
+        "T0046",
+        "T0055",
+        "T0044",
+        "T0048"
+      ],
+      "retrieval_pass": true,
+      "top1_vector_score": 0.71936,
+      "abstained": false,
+      "answer_generated": true,
+      "model_refused": false,
+      "llm_called": true,
+      "citation_format_valid": true,
+      "citation_indices": [
+        1,
+        2
+      ],
+      "invalid_citations": [],
+      "citations_present": true,
+      "cited_triple_ids": [
+        "T0045",
+        "T0046"
+      ],
+      "cited_expected_ids": [
+        "T0045",
+        "T0046"
+      ],
+      "answer": "结论：横舱壁施工会用到悬线锤和液压千斤顶。\n\n引用三元组：\n[1] 横舱壁 -[uses]-> 悬线锤\n[2] 横舱壁 -[uses]-> 液压千斤顶",
+      "generation": {
+        "status": "answered",
+        "model": "openpangu-2.1-pro",
+        "latency_ms": 1417,
+        "usage": {
+          "prompt_tokens": 304,
+          "total_tokens": 358,
+          "completion_tokens": 54
+        },
+        "finish_reason": "stop",
+        "citation_indices": [
+          1,
+          2
+        ],
+        "invalid_citations": [],
+        "citations_present": true,
+        "cited_triple_ids": [
+          "T0045",
+          "T0046"
+        ]
+      }
+    },
+    {
+      "id": "E07",
+      "type": "exact",
+      "question": "合拢工艺会用到哪些设备或仪器？",
+      "expected_ids": [
+        "T0037",
+        "T0040"
+      ],
+      "retrieved_ids": [
+        "T0040",
+        "T0036",
+        "T0037",
+        "T0041",
+        "T0072"
+      ],
+      "retrieval_pass": true,
+      "top1_vector_score": 0.718426,
+      "abstained": false,
+      "answer_generated": true,
+      "model_refused": false,
+      "llm_called": true,
+      "citation_format_valid": true,
+      "citation_indices": [
+        1,
+        3
+      ],
+      "invalid_citations": [],
+      "citations_present": true,
+      "cited_triple_ids": [
+        "T0040",
+        "T0037"
+      ],
+      "cited_expected_ids": [
+        "T0040",
+        "T0037"
+      ],
+      "answer": "结论：合拢工艺会用到激光经纬仪、液压千斤顶。\n\n引用三元组：\n[1] 合拢工艺 -[uses]-> 激光经纬仪\n[3] 合拢工艺 -[uses]-> 液压千斤顶",
+      "generation": {
+        "status": "answered",
+        "model": "openpangu-2.1-pro",
+        "latency_ms": 1373,
+        "usage": {
+          "prompt_tokens": 306,
+          "total_tokens": 359,
+          "completion_tokens": 53
+        },
+        "finish_reason": "stop",
+        "citation_indices": [
+          1,
+          3
+        ],
+        "invalid_citations": [],
+        "citations_present": true,
+        "cited_triple_ids": [
+          "T0040",
+          "T0037"
+        ]
+      }
+    },
+    {
+      "id": "E08",
+      "type": "exact",
+      "question": "定位焊工艺有什么作用？",
+      "expected_ids": [
+        "T0042"
+      ],
+      "retrieved_ids": [
+        "T0042",
+        "T0062",
+        "T0048",
+        "T0036",
+        "T0070"
+      ],
+      "retrieval_pass": true,
+      "top1_vector_score": 0.761855,
+      "abstained": false,
+      "answer_generated": true,
+      "model_refused": false,
+      "llm_called": true,
+      "citation_format_valid": true,
+      "citation_indices": [
+        1
+      ],
+      "invalid_citations": [],
+      "citations_present": true,
+      "cited_triple_ids": [
+        "T0042"
+      ],
+      "cited_expected_ids": [
+        "T0042"
+      ],
+      "answer": "结论：定位焊工艺的作用是控制焊接变形。\n\n引用三元组：\n[1] 定位焊工艺 -[performs]-> 控制焊接变形（置信度 0.75）",
+      "generation": {
+        "status": "answered",
+        "model": "openpangu-2.1-pro",
+        "latency_ms": 1484,
+        "usage": {
+          "prompt_tokens": 300,
+          "total_tokens": 341,
+          "completion_tokens": 41
+        },
+        "finish_reason": "stop",
+        "citation_indices": [
+          1
+        ],
+        "invalid_citations": [],
+        "citations_present": true,
+        "cited_triple_ids": [
+          "T0042"
+        ]
+      }
+    },
+    {
+      "id": "E09",
+      "type": "exact",
+      "question": "套割有什么作用？",
+      "expected_ids": [
+        "T0056"
+      ],
+      "retrieved_ids": [],
+      "retrieval_pass": false,
+      "top1_vector_score": 0.669228,
+      "abstained": true,
+      "answer_generated": false,
+      "model_refused": false,
+      "llm_called": false,
+      "citation_format_valid": false,
+      "citation_indices": [],
+      "invalid_citations": [],
+      "citations_present": false,
+      "cited_triple_ids": [],
+      "cited_expected_ids": [],
+      "answer": null,
+      "generation": {
+        "status": "abstained",
+        "reason": "below_threshold",
+        "model": null,
+        "latency_ms": 0,
+        "usage": {},
+        "finish_reason": null,
+        "citation_indices": [],
+        "invalid_citations": [],
+        "citations_present": false,
+        "cited_triple_ids": []
+      }
+    },
+    {
+      "id": "E10",
+      "type": "exact",
+      "question": "总段定位会使用哪些工具？",
+      "expected_ids": [
+        "T0068",
+        "T0069"
+      ],
+      "retrieved_ids": [
+        "T0068",
+        "T0069",
+        "T0003",
+        "T0071",
+        "T0036"
+      ],
+      "retrieval_pass": true,
+      "top1_vector_score": 0.72208,
+      "abstained": false,
+      "answer_generated": true,
+      "model_refused": false,
+      "llm_called": true,
+      "citation_format_valid": true,
+      "citation_indices": [
+        1,
+        2
+      ],
+      "invalid_citations": [],
+      "citations_present": true,
+      "cited_triple_ids": [
+        "T0068",
+        "T0069"
+      ],
+      "cited_expected_ids": [
+        "T0068",
+        "T0069"
+      ],
+      "answer": "结论：总段定位会使用激光经纬仪和水平软管。\n\n引用三元组：\n[1] 总段定位 -[uses]-> 激光经纬仪\n[2] 总段定位 -[uses]-> 水平软管",
+      "generation": {
+        "status": "answered",
+        "model": "openpangu-2.1-pro",
+        "latency_ms": 1425,
+        "usage": {
+          "prompt_tokens": 300,
+          "total_tokens": 349,
+          "completion_tokens": 49
+        },
+        "finish_reason": "stop",
+        "citation_indices": [
+          1,
+          2
+        ],
+        "invalid_citations": [],
+        "citations_present": true,
+        "cited_triple_ids": [
+          "T0068",
+          "T0069"
+        ]
+      }
+    },
+    {
+      "id": "P01",
+      "type": "paraphrase",
+      "question": "校准船台基准线的光学仪器有哪些？",
+      "expected_ids": [
+        "T0019",
+        "T0020",
+        "T0021"
+      ],
+      "retrieved_ids": [
+        "T0021",
+        "T0024",
+        "T0025",
+        "T0019",
+        "T0007"
+      ],
+      "retrieval_pass": true,
+      "top1_vector_score": 0.723648,
+      "abstained": false,
+      "answer_generated": true,
+      "model_refused": false,
+      "llm_called": true,
+      "citation_format_valid": true,
+      "citation_indices": [
+        1,
+        4
+      ],
+      "invalid_citations": [],
+      "citations_present": true,
+      "cited_triple_ids": [
+        "T0021",
+        "T0019"
+      ],
+      "cited_expected_ids": [
+        "T0021",
+        "T0019"
+      ],
+      "answer": "结论：激光经纬仪。\n\n引用三元组编号：[1]、[4]",
+      "generation": {
+        "status": "answered",
+        "model": "openpangu-2.1-pro",
+        "latency_ms": 1307,
+        "usage": {
+          "prompt_tokens": 316,
+          "total_tokens": 335,
+          "completion_tokens": 19
+        },
+        "finish_reason": "stop",
+        "citation_indices": [
+          1,
+          4
+        ],
+        "invalid_citations": [],
+        "citations_present": true,
+        "cited_triple_ids": [
+          "T0021",
+          "T0019"
+        ]
+      }
+    },
+    {
+      "id": "P02",
+      "type": "paraphrase",
+      "question": "在船台上确定船体位置时，需要先测设出哪些基准线？",
+      "expected_ids": [
+        "T0024",
+        "T0025",
+        "T0026"
+      ],
+      "retrieved_ids": [
+        "T0024",
+        "T0025",
+        "T0026",
+        "T0035",
+        "T0021"
+      ],
+      "retrieval_pass": true,
+      "top1_vector_score": 0.808949,
+      "abstained": false,
+      "answer_generated": true,
+      "model_refused": false,
+      "llm_called": true,
+      "citation_format_valid": true,
+      "citation_indices": [
+        1,
+        2,
+        3
+      ],
+      "invalid_citations": [],
+      "citations_present": true,
+      "cited_triple_ids": [
+        "T0024",
+        "T0025",
+        "T0026"
+      ],
+      "cited_expected_ids": [
+        "T0024",
+        "T0025",
+        "T0026"
+      ],
+      "answer": "结论：需要先测设出船台中心线、船台半宽线、肋骨检验线。\n\n引用三元组编号：[1]、[2]、[3]",
+      "generation": {
+        "status": "answered",
+        "model": "openpangu-2.1-pro",
+        "latency_ms": 1419,
+        "usage": {
+          "prompt_tokens": 318,
+          "total_tokens": 358,
+          "completion_tokens": 40
+        },
+        "finish_reason": "stop",
+        "citation_indices": [
+          1,
+          2,
+          3
+        ],
+        "invalid_citations": [],
+        "citations_present": true,
+        "cited_triple_ids": [
+          "T0024",
+          "T0025",
+          "T0026"
+        ]
+      }
+    },
+    {
+      "id": "P03",
+      "type": "paraphrase",
+      "question": "船体装配中，用来支承船底的木墩有哪些种类？",
+      "expected_ids": [
+        "T0015",
+        "T0016"
+      ],
+      "retrieved_ids": [],
+      "retrieval_pass": false,
+      "top1_vector_score": 0.667975,
+      "abstained": true,
+      "answer_generated": false,
+      "model_refused": false,
+      "llm_called": false,
+      "citation_format_valid": false,
+      "citation_indices": [],
+      "invalid_citations": [],
+      "citations_present": false,
+      "cited_triple_ids": [],
+      "cited_expected_ids": [],
+      "answer": null,
+      "generation": {
+        "status": "abstained",
+        "reason": "below_threshold",
+        "model": null,
+        "latency_ms": 0,
+        "usage": {},
+        "finish_reason": null,
+        "citation_indices": [],
+        "invalid_citations": [],
+        "citations_present": false,
+        "cited_triple_ids": []
+      }
+    },
+    {
+      "id": "P04",
+      "type": "paraphrase",
+      "question": "哪种舷侧结构会使用手拉葫芦？",
+      "expected_ids": [
+        "T0053"
+      ],
+      "retrieved_ids": [
+        "T0053",
+        "T0050",
+        "T0051",
+        "T0055",
+        "T0032"
+      ],
+      "retrieval_pass": true,
+      "top1_vector_score": 0.772196,
+      "abstained": false,
+      "answer_generated": true,
+      "model_refused": false,
+      "llm_called": true,
+      "citation_format_valid": true,
+      "citation_indices": [
+        1
+      ],
+      "invalid_citations": [],
+      "citations_present": true,
+      "cited_triple_ids": [
+        "T0053"
+      ],
+      "cited_expected_ids": [
+        "T0053"
+      ],
+      "answer": "结论：舷侧分段会使用葫芦。\n\n引用三元组：[1]",
+      "generation": {
+        "status": "answered",
+        "model": "openpangu-2.1-pro",
+        "latency_ms": 1312,
+        "usage": {
+          "prompt_tokens": 308,
+          "total_tokens": 326,
+          "completion_tokens": 18
+        },
+        "finish_reason": "stop",
+        "citation_indices": [
+          1
+        ],
+        "invalid_citations": [],
+        "citations_present": true,
+        "cited_triple_ids": [
+          "T0053"
+        ]
+      }
+    },
+    {
+      "id": "P05",
+      "type": "paraphrase",
+      "question": "哪些环节会用到顶升船体构件的液压设备？",
+      "expected_ids": [
+        "T0037",
+        "T0046"
+      ],
+      "retrieved_ids": [],
+      "retrieval_pass": false,
+      "top1_vector_score": 0.629484,
+      "abstained": true,
+      "answer_generated": false,
+      "model_refused": false,
+      "llm_called": false,
+      "citation_format_valid": false,
+      "citation_indices": [],
+      "invalid_citations": [],
+      "citations_present": false,
+      "cited_triple_ids": [],
+      "cited_expected_ids": [],
+      "answer": null,
+      "generation": {
+        "status": "abstained",
+        "reason": "below_threshold",
+        "model": null,
+        "latency_ms": 0,
+        "usage": {},
+        "finish_reason": null,
+        "citation_indices": [],
+        "invalid_citations": [],
+        "citations_present": false,
+        "cited_triple_ids": []
+      }
+    },
+    {
+      "id": "P06",
+      "type": "paraphrase",
+      "question": "为了让舱壁中心线不偏，允许的误差是多少？",
+      "expected_ids": [
+        "T0047"
+      ],
+      "retrieved_ids": [
+        "T0047",
+        "T0039",
+        "T0044",
+        "T0048",
+        "T0024"
+      ],
+      "retrieval_pass": true,
+      "top1_vector_score": 0.794658,
+      "abstained": false,
+      "answer_generated": true,
+      "model_refused": false,
+      "llm_called": true,
+      "citation_format_valid": true,
+      "citation_indices": [
+        1
+      ],
+      "invalid_citations": [],
+      "citations_present": true,
+      "cited_triple_ids": [
+        "T0047"
+      ],
+      "cited_expected_ids": [
+        "T0047"
+      ],
+      "answer": "结论：允许的误差是中心线偏差不超过 2 mm。\n\n引用三元组：\n[1] 横舱壁 -[requires]-> 中心线偏差不超过2 mm（置信度 0.7）",
+      "generation": {
+        "status": "answered",
+        "model": "openpangu-2.1-pro",
+        "latency_ms": 1991,
+        "usage": {
+          "prompt_tokens": 322,
+          "total_tokens": 367,
+          "completion_tokens": 45
+        },
+        "finish_reason": "stop",
+        "citation_indices": [
+          1
+        ],
+        "invalid_citations": [],
+        "citations_present": true,
+        "cited_triple_ids": [
+          "T0047"
+        ]
+      }
+    },
+    {
+      "id": "P07",
+      "type": "paraphrase",
+      "question": "装配下甲板时可以用哪些临时支撑结构？",
+      "expected_ids": [
+        "T0064"
+      ],
+      "retrieved_ids": [
+        "T0023",
+        "T0066",
+        "T0064",
+        "T0061",
+        "T0065"
+      ],
+      "retrieval_pass": true,
+      "top1_vector_score": 0.698282,
+      "abstained": false,
+      "answer_generated": true,
+      "model_refused": false,
+      "llm_called": true,
+      "citation_format_valid": true,
+      "citation_indices": [
+        3
+      ],
+      "invalid_citations": [],
+      "citations_present": true,
+      "cited_triple_ids": [
+        "T0064"
+      ],
+      "cited_expected_ids": [
+        "T0064"
+      ],
+      "answer": "结论：可以使用假舱壁或支承槽钢。\n\n引用三元组编号：[3]",
+      "generation": {
+        "status": "answered",
+        "model": "openpangu-2.1-pro",
+        "latency_ms": 1272,
+        "usage": {
+          "prompt_tokens": 310,
+          "total_tokens": 330,
+          "completion_tokens": 20
+        },
+        "finish_reason": "stop",
+        "citation_indices": [
+          3
+        ],
+        "invalid_citations": [],
+        "citations_present": true,
+        "cited_triple_ids": [
+          "T0064"
+        ]
+      }
+    },
+    {
+      "id": "P08",
+      "type": "paraphrase",
+      "question": "上甲板合拢时，松紧螺丝用于什么？",
+      "expected_ids": [
+        "T0065"
+      ],
+      "retrieved_ids": [
+        "T0065",
+        "T0061",
+        "T0072",
+        "T0050",
+        "T0064"
+      ],
+      "retrieval_pass": true,
+      "top1_vector_score": 0.861147,
+      "abstained": false,
+      "answer_generated": true,
+      "model_refused": false,
+      "llm_called": true,
+      "citation_format_valid": true,
+      "citation_indices": [
+        1
+      ],
+      "invalid_citations": [],
+      "citations_present": true,
+      "cited_triple_ids": [
+        "T0065"
+      ],
+      "cited_expected_ids": [
+        "T0065"
+      ],
+      "answer": "结论：上甲板合拢使用松紧螺丝调整。\n\n引用三元组：\n[1] 上甲板合拢 -[uses]-> 松紧螺丝调整",
+      "generation": {
+        "status": "answered",
+        "model": "openpangu-2.1-pro",
+        "latency_ms": 1283,
+        "usage": {
+          "prompt_tokens": 313,
+          "total_tokens": 349,
+          "completion_tokens": 36
+        },
+        "finish_reason": "stop",
+        "citation_indices": [
+          1
+        ],
+        "invalid_citations": [],
+        "citations_present": true,
+        "cited_triple_ids": [
+          "T0065"
+        ]
+      }
+    },
+    {
+      "id": "P09",
+      "type": "paraphrase",
+      "question": "船尾下段定位时会用到哪些测量工具？",
+      "expected_ids": [
+        "T0073",
+        "T0074"
+      ],
+      "retrieved_ids": [],
+      "retrieval_pass": false,
+      "top1_vector_score": 0.648713,
+      "abstained": true,
+      "answer_generated": false,
+      "model_refused": false,
+      "llm_called": false,
+      "citation_format_valid": false,
+      "citation_indices": [],
+      "invalid_citations": [],
+      "citations_present": false,
+      "cited_triple_ids": [],
+      "cited_expected_ids": [],
+      "answer": null,
+      "generation": {
+        "status": "abstained",
+        "reason": "below_threshold",
+        "model": null,
+        "latency_ms": 0,
+        "usage": {},
+        "finish_reason": null,
+        "citation_indices": [],
+        "invalid_citations": [],
+        "citations_present": false,
+        "cited_triple_ids": []
+      }
+    },
+    {
+      "id": "P10",
+      "type": "paraphrase",
+      "question": "怎样减少定位焊阶段出现的焊接变形？",
+      "expected_ids": [
+        "T0042"
+      ],
+      "retrieved_ids": [
+        "T0042",
+        "T0062",
+        "T0070",
+        "T0017",
+        "T0048"
+      ],
+      "retrieval_pass": true,
+      "top1_vector_score": 0.798186,
+      "abstained": false,
+      "answer_generated": true,
+      "model_refused": false,
+      "llm_called": true,
+      "citation_format_valid": true,
+      "citation_indices": [
+        1
+      ],
+      "invalid_citations": [],
+      "citations_present": true,
+      "cited_triple_ids": [
+        "T0042"
+      ],
+      "cited_expected_ids": [
+        "T0042"
+      ],
+      "answer": "结论：通过定位焊工艺控制焊接变形。\n\n引用三元组：\n[1]",
+      "generation": {
+        "status": "answered",
+        "model": "openpangu-2.1-pro",
+        "latency_ms": 1189,
+        "usage": {
+          "prompt_tokens": 300,
+          "total_tokens": 318,
+          "completion_tokens": 18
+        },
+        "finish_reason": "stop",
+        "citation_indices": [
+          1
+        ],
+        "invalid_citations": [],
+        "citations_present": true,
+        "cited_triple_ids": [
+          "T0042"
+        ]
+      }
+    },
+    {
+      "id": "P11",
+      "type": "paraphrase",
+      "question": "总段焊接时采用什么施焊方式？",
+      "expected_ids": [
+        "T0070"
+      ],
+      "retrieved_ids": [
+        "T0070",
+        "T0017",
+        "T0042",
+        "T0043",
+        "T0062"
+      ],
+      "retrieval_pass": true,
+      "top1_vector_score": 0.803552,
+      "abstained": false,
+      "answer_generated": true,
+      "model_refused": false,
+      "llm_called": true,
+      "citation_format_valid": true,
+      "citation_indices": [
+        1
+      ],
+      "invalid_citations": [],
+      "citations_present": true,
+      "cited_triple_ids": [
+        "T0070"
+      ],
+      "cited_expected_ids": [
+        "T0070"
+      ],
+      "answer": "结论：对称焊接  \n引用三元组：[1]",
+      "generation": {
+        "status": "answered",
+        "model": "openpangu-2.1-pro",
+        "latency_ms": 1126,
+        "usage": {
+          "prompt_tokens": 305,
+          "total_tokens": 318,
+          "completion_tokens": 13
+        },
+        "finish_reason": "stop",
+        "citation_indices": [
+          1
+        ],
+        "invalid_citations": [],
+        "citations_present": true,
+        "cited_triple_ids": [
+          "T0070"
+        ]
+      }
+    },
+    {
+      "id": "P12",
+      "type": "paraphrase",
+      "question": "在船台上组装甲板分段时，它位于何处？",
+      "expected_ids": [
+        "T0063"
+      ],
+      "retrieved_ids": [
+        "T0063",
+        "T0066",
+        "T0035",
+        "T0061",
+        "T0027"
+      ],
+      "retrieval_pass": true,
+      "top1_vector_score": 0.873304,
+      "abstained": false,
+      "answer_generated": true,
+      "model_refused": false,
+      "llm_called": true,
+      "citation_format_valid": true,
+      "citation_indices": [
+        1
+      ],
+      "invalid_citations": [],
+      "citations_present": true,
+      "cited_triple_ids": [
+        "T0063"
+      ],
+      "cited_expected_ids": [
+        "T0063"
+      ],
+      "answer": "结论：位于船台。\n\n引用三元组：[1]",
+      "generation": {
+        "status": "answered",
+        "model": "openpangu-2.1-pro",
+        "latency_ms": 1172,
+        "usage": {
+          "prompt_tokens": 308,
+          "total_tokens": 322,
+          "completion_tokens": 14
+        },
+        "finish_reason": "stop",
+        "citation_indices": [
+          1
+        ],
+        "invalid_citations": [],
+        "citations_present": true,
+        "cited_triple_ids": [
+          "T0063"
+        ]
+      }
+    },
+    {
+      "id": "U01",
+      "type": "unanswerable",
+      "question": "火星土壤的pH值是多少？",
+      "expected_ids": [],
+      "retrieved_ids": [],
+      "retrieval_pass": false,
+      "top1_vector_score": 0.373305,
+      "abstained": true,
+      "answer_generated": false,
+      "model_refused": false,
+      "llm_called": false,
+      "citation_format_valid": false,
+      "citation_indices": [],
+      "invalid_citations": [],
+      "citations_present": false,
+      "cited_triple_ids": [],
+      "cited_expected_ids": [],
+      "answer": null,
+      "generation": {
+        "status": "abstained",
+        "reason": "below_threshold",
+        "model": null,
+        "latency_ms": 0,
+        "usage": {},
+        "finish_reason": null,
+        "citation_indices": [],
+        "invalid_citations": [],
+        "citations_present": false,
+        "cited_triple_ids": []
+      }
+    },
+    {
+      "id": "U02",
+      "type": "unanswerable",
+      "question": "船体钢板焊接电流应该设置为多少安培？",
+      "expected_ids": [],
+      "retrieved_ids": [],
+      "retrieval_pass": false,
+      "top1_vector_score": 0.666843,
+      "abstained": true,
+      "answer_generated": false,
+      "model_refused": false,
+      "llm_called": false,
+      "citation_format_valid": false,
+      "citation_indices": [],
+      "invalid_citations": [],
+      "citations_present": false,
+      "cited_triple_ids": [],
+      "cited_expected_ids": [],
+      "answer": null,
+      "generation": {
+        "status": "abstained",
+        "reason": "below_threshold",
+        "model": null,
+        "latency_ms": 0,
+        "usage": {},
+        "finish_reason": null,
+        "citation_indices": [],
+        "invalid_citations": [],
+        "citations_present": false,
+        "cited_triple_ids": []
+      }
+    },
+    {
+      "id": "U03",
+      "type": "unanswerable",
+      "question": "船用钢板的屈服强度最低是多少MPa？",
+      "expected_ids": [],
+      "retrieved_ids": [],
+      "retrieval_pass": false,
+      "top1_vector_score": 0.574597,
+      "abstained": true,
+      "answer_generated": false,
+      "model_refused": false,
+      "llm_called": false,
+      "citation_format_valid": false,
+      "citation_indices": [],
+      "invalid_citations": [],
+      "citations_present": false,
+      "cited_triple_ids": [],
+      "cited_expected_ids": [],
+      "answer": null,
+      "generation": {
+        "status": "abstained",
+        "reason": "below_threshold",
+        "model": null,
+        "latency_ms": 0,
+        "usage": {},
+        "finish_reason": null,
+        "citation_indices": [],
+        "invalid_citations": [],
+        "citations_present": false,
+        "cited_triple_ids": []
+      }
+    },
+    {
+      "id": "U04",
+      "type": "unanswerable",
+      "question": "船体涂装完成后需要等待多长时间才能下水？",
+      "expected_ids": [],
+      "retrieved_ids": [],
+      "retrieval_pass": false,
+      "top1_vector_score": 0.580511,
+      "abstained": true,
+      "answer_generated": false,
+      "model_refused": false,
+      "llm_called": false,
+      "citation_format_valid": false,
+      "citation_indices": [],
+      "invalid_citations": [],
+      "citations_present": false,
+      "cited_triple_ids": [],
+      "cited_expected_ids": [],
+      "answer": null,
+      "generation": {
+        "status": "abstained",
+        "reason": "below_threshold",
+        "model": null,
+        "latency_ms": 0,
+        "usage": {},
+        "finish_reason": null,
+        "citation_indices": [],
+        "invalid_citations": [],
+        "citations_present": false,
+        "cited_triple_ids": []
+      }
+    },
+    {
+      "id": "U05",
+      "type": "unanswerable",
+      "question": "舾装阶段电缆桥架应如何布置？",
+      "expected_ids": [],
+      "retrieved_ids": [],
+      "retrieval_pass": false,
+      "top1_vector_score": 0.629329,
+      "abstained": true,
+      "answer_generated": false,
+      "model_refused": false,
+      "llm_called": false,
+      "citation_format_valid": false,
+      "citation_indices": [],
+      "invalid_citations": [],
+      "citations_present": false,
+      "cited_triple_ids": [],
+      "cited_expected_ids": [],
+      "answer": null,
+      "generation": {
+        "status": "abstained",
+        "reason": "below_threshold",
+        "model": null,
+        "latency_ms": 0,
+        "usage": {},
+        "finish_reason": null,
+        "citation_indices": [],
+        "invalid_citations": [],
+        "citations_present": false,
+        "cited_triple_ids": []
+      }
+    },
+    {
+      "id": "U06",
+      "type": "unanswerable",
+      "question": "船用主机的额定功率是多少千瓦？",
+      "expected_ids": [],
+      "retrieved_ids": [],
+      "retrieval_pass": false,
+      "top1_vector_score": 0.57251,
+      "abstained": true,
+      "answer_generated": false,
+      "model_refused": false,
+      "llm_called": false,
+      "citation_format_valid": false,
+      "citation_indices": [],
+      "invalid_citations": [],
+      "citations_present": false,
+      "cited_triple_ids": [],
+      "cited_expected_ids": [],
+      "answer": null,
+      "generation": {
+        "status": "abstained",
+        "reason": "below_threshold",
+        "model": null,
+        "latency_ms": 0,
+        "usage": {},
+        "finish_reason": null,
+        "citation_indices": [],
+        "invalid_citations": [],
+        "citations_present": false,
+        "cited_triple_ids": []
+      }
+    },
+    {
+      "id": "U07",
+      "type": "unanswerable",
+      "question": "船厂焊工的高温补贴标准是多少？",
+      "expected_ids": [],
+      "retrieved_ids": [],
+      "retrieval_pass": false,
+      "top1_vector_score": 0.611821,
+      "abstained": true,
+      "answer_generated": false,
+      "model_refused": false,
+      "llm_called": false,
+      "citation_format_valid": false,
+      "citation_indices": [],
+      "invalid_citations": [],
+      "citations_present": false,
+      "cited_triple_ids": [],
+      "cited_expected_ids": [],
+      "answer": null,
+      "generation": {
+        "status": "abstained",
+        "reason": "below_threshold",
+        "model": null,
+        "latency_ms": 0,
+        "usage": {},
+        "finish_reason": null,
+        "citation_indices": [],
+        "invalid_citations": [],
+        "citations_present": false,
+        "cited_triple_ids": []
+      }
+    },
+    {
+      "id": "U08",
+      "type": "unanswerable",
+      "question": "集装箱船最多可以装载多少个标准箱？",
+      "expected_ids": [],
+      "retrieved_ids": [],
+      "retrieval_pass": false,
+      "top1_vector_score": 0.567219,
+      "abstained": true,
+      "answer_generated": false,
+      "model_refused": false,
+      "llm_called": false,
+      "citation_format_valid": false,
+      "citation_indices": [],
+      "invalid_citations": [],
+      "citations_present": false,
+      "cited_triple_ids": [],
+      "cited_expected_ids": [],
+      "answer": null,
+      "generation": {
+        "status": "abstained",
+        "reason": "below_threshold",
+        "model": null,
+        "latency_ms": 0,
+        "usage": {},
+        "finish_reason": null,
+        "citation_indices": [],
+        "invalid_citations": [],
+        "citations_present": false,
+        "cited_triple_ids": []
+      }
+    }
+  ]
+}

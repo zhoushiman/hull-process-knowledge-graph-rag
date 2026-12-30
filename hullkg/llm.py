@@ -246,3 +246,16 @@ class MaaSChatClient:
             latency_ms=latency_ms,
             finish_reason=choice.get("finish_reason") if isinstance(choice, dict) else None,
         )
+
+
+def try_load_maas_client(
+    env_file: str | Path | None = ROOT / ".env",
+    *,
+    require_key: bool = True,
+) -> tuple[MaaSChatClient | None, str | None]:
+    """Build the optional MaaS client without crashing the offline demo."""
+    try:
+        config = LLMConfig.from_env(env_file=env_file, require_key=require_key)
+        return MaaSChatClient(config), None
+    except Exception as exc:
+        return None, f"{type(exc).__name__}: {exc}"

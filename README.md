@@ -3,11 +3,11 @@
 **Ship Hull Assembly · Knowledge Graph & KG-RAG**  
 从船体总装工艺文本中抽取「实体—关系—实体」三元组，存入图数据库结构，并用检索到的三元组作为证据，交给大模型进行有依据的问答。
 
-围绕船体总装场景，项目完成了从工艺文本清洗、分层切分、本体约束抽取、规则校验、实体归一与合并，到 Neo4j 存储、交互式图谱浏览和 KG-RAG 检索的完整实验链路。原始抽取共 76 条，经语义清洗和教材原文复核后，以 **69 条可信三元组、91 个实体**作为默认检索知识库；同时保留原始数据用于追溯，并提供基于本地 BGE 中文模型的语义证据检索、阈值拒答与关键词回退。
+围绕船体总装场景，项目完成了从工艺文本清洗、分层切分、本体约束抽取、规则校验、实体归一与合并，到 Neo4j 存储、交互式图谱浏览和 KG-RAG 问答的完整实验链路。原始抽取共 76 条，经语义清洗和教材原文复核后，以 **69 条可信三元组、91 个实体**作为默认检索知识库；检索使用本地 BGE 中文模型并设阈值拒答，证据充分时可调用 openPangu-2.1-Pro 生成带引用回答。
 
 > 当前定位为小规模、可追溯的研究型原型：保留原始抽取结果，包括 OCR 错字与部分关系偏差；这些真实样本也是后续做错误分析和检索评测的基础。
 
-![离线知识图谱检索演示](docs/demo.png)
+![知识图谱检索与 AI 回答演示](docs/demo.png)
 
 ## 主要实现
 
@@ -22,14 +22,14 @@ flowchart LR
     G --> H[本地 BGE 向量检索<br/>三元组 Top-5]
     H --> I{Top-1 相似度 >= 0.67?}
     I -->|否| K[证据不足 · 不返回证据]
-    I -->|是| J[OpenPangu 生成<br/>有证据约束的回答]
+    I -->|是| J[openPangu-2.1-Pro 生成<br/>带引用回答]
 ```
 
 - **领域本体**：设计 13 类实体、10 类候选关系，覆盖分段、基准线、支承装置、吊装/测量/调整工具、定位/画线/焊接/装配方法、公差/尺寸/质量标准。
 - **原始抽取流水线**：公开的原始实验记录中，四个角色共享同一个 openPangu-7B 实例，按固定顺序完成抽取、校验、合并和低置信度澄清，属于单模型多提示 + 规则后处理。
 - **多角色 Agent 协作**：新增 [agents.py](hullkg/agents.py) 与 [MaaS 客户端](hullkg/llm.py)。Extractor、Validator、Merger、Query 四个独立 Agent 持有各自的 inbox/outbox 状态，通过消息协议协作；抽取或校验失败时，Validator 将具体问题退回 Extractor，最多重试 2 次，全过程写入 JSONL 协作日志。
 - **知识存储**：[原始抽取 JSON](data/kg_triples_multi_agent.json) 保留 76 条历史结果；[复核版 JSON](data/kg_triples_reviewed.json) 提供 69 条默认检索证据；[Neo4j Cypher 脚本](data/import_chapter6.cypher) 包含原始 98 条节点语句与 76 条关系语句，可直接导入 Browser。
-- **KG-RAG**：默认将问题与复核版 69 条三元组分别编码为 512 维向量，按余弦相似度取 Top-5 证据；Top-1 低于 0.67 时返回“证据不足”，不交给模型硬答；模型或索引缺失时自动回退 jieba 关键词检索。
+- **KG-RAG**：默认将问题与复核版 69 条三元组分别编码为 512 维向量，按余弦相似度取 Top-5 证据；Top-1 低于 0.67 时返回“证据不足”，不调用模型；检索通过时 CLI `--answer`/Demo 的“AI 回答”调用 `openPangu-2.1-Pro`，仅依据证据生成带引用回答；向量模型或索引缺失时证据检索自动回退 jieba 关键词。
 - **数据复核**：对照《中级船体装配工工艺学》第六章扫描原文，逐条核对原隔离记录，并将可确认的 OCR 名称、关系类型、方向和若干原保留项错误写入可追溯审核表。
 
 ## 原始实验记录
@@ -94,6 +94,53 @@ flowchart LR
 
 复核后继续选择更重视可靠性的 `0.67`：22 条可答题中 18 条通过门槛，8 条无答案题全部拒答；被拒的正常题包括 P09（0.6487）、P05（0.6295）、P03（0.6680）、E09（0.6692），无答案题最高为 U02（0.6668）。P03 与 U02 只差约 0.0012，边界仍脆，需要更多独立样本校准；若业务更重覆盖率，可放宽到 0.65（90.9% 覆盖，但 12.5% 误放行）。
 
+## 端到端问答：BGE 检索 + openPangu-2.1-Pro
+
+问答链路由 [rag_answer.py](hullkg/rag_answer.py) 接在向量检索之后：
+
+1. 问题编码后在复核版 69 条知识上取 Top-5 证据；
+2. Top-1 低于 `0.67` 时直接返回证据不足，**不调用 MaaS 模型**；
+3. 通过阈值时，将原问题和编号后的证据送入 `openPangu-2.1-Pro`（关闭深度思考）；模型只能依据证据作答，并用 `[1]`、`[2]` 等编号引用证据；
+4. 响应保留证据、引用编号和生成元数据，引用编号越界会被显式标记。
+
+### 30 题端到端实测
+
+用 [evaluate_rag_answer.py](scripts/evaluate_rag_answer.py) 在原有 30 题上真实调用 MaaS openPangu，逐题明细保存在 [rag_answer_eval_results.json](data/rag_answer_eval_results.json)。
+
+| 指标 | 实测结果 |
+|---|---:|
+| 可答题：检索通过阈值 | 18 / 22（81.82%） |
+| 可答题：生成带引用回答 | 18 / 22（81.82%） |
+| 通过阈值后的回答生成率 | 18 / 18（100%） |
+| 回答引用格式有效 | 18 / 18（100%） |
+| 引用编号落在人工标注证据内 | 34 / 34（引用精确率 100%） |
+| 无答案题：拒答且不调用模型 | 8 / 8（误触发 0） |
+| 真实模型调用 | 18 次 |
+| Token | 5,533 输入 + 632 输出 = 6,165 |
+| 生成耗时 | 合计 24.74 秒 |
+| 按官方标价估算费用 | 约 ¥0.0064 |
+
+18 条生成回答逐条对照其引用证据复核，未发现与引用证据冲突的结论；这属于助手复核，不是独立工艺专家评审。4 条可答题（E09、P03、P05、P09）低于检索阈值，按保守策略未生成答案。模型曾对同义问法过度保守拒答，澄清提示后可确认部分应直接回答后，该轮评测回复率为 18/18。
+
+这 30 题同时用于阈值和提示词分析，应视为开发集而非独立测试集；上线前需要另建未见题集复测。
+
+### 运行方式
+
+先用同一份本地 `.env` 配置 Key（配置方法见后文“多角色 Agent 协作”），再执行：
+
+```powershell
+python -m hullkg.cli "激光经纬仪有什么用途？" --answer
+python -m hullkg.cli "火星土壤的pH值是多少？" --answer
+```
+
+如果要复现上面的 30 题端到端指标：
+
+```powershell
+python scripts\evaluate_rag_answer.py
+```
+
+不加 `--answer` 时仍可离线只查看证据。四道低于阈值的可答题会明确显示“证据不足，不调用模型”；模型回答与证据编号会一并输出。
+
 ## 教材原文复核
 
 原隔离记录并非直接丢弃：保留原始 76 条，对照《中级船体装配工工艺学》（金仲达编著，哈尔滨工程大学出版社，2007 年第 1 版）第六章“船体总装配”（印刷页 143–171）逐条核查。该 PDF 为 192 页扫描件，无文字层；先渲染并 OCR 定位章节，再人工阅读扫描页核对原句。仓库只保存短引文、页码与结构化结论，不附教材全文或扫描页。
@@ -113,9 +160,9 @@ flowchart LR
 
 仍隔离的 7 条是 `T0049、T0052、T0054、T0057、T0059、T0067、T0075`。教材只支持部分相邻事实，或原断言把不同段落拼在一起。例如 `T0075` 的“50～100mm”是艉部下段第一次定位后与相邻分段的间距，不是“分段余量画线切割”的所在位置；`T0067` 的名称可确认为“艏艉段”，但原文没有 `composes 船台合拢` 的关系。逐条页码、短引文、修正前后值见 [review_sheet.csv](data/curation/review_sheet.csv) 和 [cleaning_report.json](data/curation/cleaning_report.json)。
 
-## 快速体验：本地语义检索演示
+## 快速体验：本地语义检索与 AI 回答演示
 
-需要 Python 3.10+，无需 GPU、Neo4j 或大语言模型。向量模型约 183 MB，不随仓库分发；下载到项目 `models` 目录即可，该目录已被 `.gitignore` 忽略。
+需要 Python 3.10+，无需 GPU 或 Neo4j。仅查看证据不需要大模型；点击“AI 回答”才需要华为云 MaaS Key 和网络。向量模型约 183 MB，不随仓库分发；下载到项目 `models` 目录即可，该目录已被 `.gitignore` 忽略。
 
 ```powershell
 pip install -r requirements-optional.txt
@@ -130,10 +177,11 @@ python demo\demo_server.py
 
 - 力导向图展示复核版 91 个实体节点和 69 条关系边；
 - 默认使用本地向量检索，显示相似度、命中实体与三元组证据；证据不足时明确提示；
+- 配置 `.env` 后，“AI 回答”会基于已召回证据调用 `openPangu-2.1-Pro`，显示回答、引用编号、模型和耗时；
 - 图上同步高亮相关实体和关系，便于讲解检索路径；
 - 预设问题包括「激光经纬仪有什么用途？」「船台上的墩木有什么作用？」等。
 
-如模型或向量依赖不可用，演示会自动回退到原关键词检索并显示当前模式，HTTP 页面仍可运行。
+如向量模型或索引不可用，证据检索会自动回退到原关键词模式；如未配置 MaaS Key，“AI 回答”按钮会禁用，纯证据检索仍可使用。
 
 ![原始抽取图谱局部，未做术语清洗](docs/original_graph.png)
 
@@ -143,12 +191,13 @@ python demo\demo_server.py
 
 ```powershell
 python -m hullkg.cli "激光经纬仪有什么用途？"
-python -m hullkg.cli "火星土壤的pH值是多少？"
+python -m hullkg.cli "激光经纬仪有什么用途？" --answer
+python -m hullkg.cli "火星土壤的pH值是多少？" --answer
 python -m hullkg.cli "激光经纬仪有什么用途？" --retriever keyword --top-k 3
 python -m hullkg.cli --stats
 ```
 
-命令行默认 `--retriever auto`：优先使用本地向量，模型或索引不可用时回退关键词；`--retriever vector` 强制向量，`--retriever keyword` 强制原方案。`--min-score` 可调整拒答阈值，`--top-k` 控制证据条数。离线模式只返回知识库已有三元组，不生成自然语言答案。
+命令行默认 `--retriever auto`：优先使用本地向量，模型或索引不可用时回退关键词；`--retriever vector` 强制向量，`--retriever keyword` 强制原方案。`--min-score` 可调整拒答阈值，`--top-k` 控制证据条数。不加 `--answer` 只返回证据；加 `--answer` 时，检索通过后调用 MaaS 生成带引用回答，低于阈值则不调用模型。
 
 ## 测试与验证
 
@@ -156,7 +205,7 @@ python -m hullkg.cli --stats
 python -m unittest discover -s tests -v
 ```
 
-当前 47 项测试通过，覆盖原始数据、检索、prompt、Notebook 输出保护、向量相似度排序、阈值放行与拒答、教材复核版的稳定 ID、审核表计数、文件哈希和原句证据完整性，以及 Agent 消息协议、校验回传、重试上限、合并去重、Query 证据约束、置信度/关系类型边界、密钥脱敏和 MaaS 请求构造。真实模型指标由 `scripts/evaluate_retrieval.py` 在 30 题评测集上复现，结果明细保存在 `data/retrieval_eval_results.json`。
+当前 53 项测试通过，覆盖原始数据、检索、prompt、Notebook 输出保护、向量相似度排序、阈值放行与拒答、教材复核版的稳定 ID、审核表计数、文件哈希和原句证据完整性，以及 Agent 消息协议、校验回传、重试上限、合并去重、Query 证据约束、置信度/关系类型边界、密钥脱敏、MaaS 请求构造和生成回答的引用/拒答分类。检索指标由 `scripts/evaluate_retrieval.py` 在 30 题评测集上复现（`data/retrieval_eval_results.json`），端到端回答指标由 `scripts/evaluate_rag_answer.py` 复现（`data/rag_answer_eval_results.json`）。
 
 ```powershell
 python scripts\build_vector_index.py
@@ -223,17 +272,17 @@ python scripts\run_multi_agent.py --input "path\to\source_text.txt" --max-retrie
 
 默认把结果写到 `docs/_local/agent_result.json`，把协作日志写到 `docs/_local/agent_traces/<run_id>.jsonl`；两者都被 Git 忽略。可用 `--output`、`--trace` 改写路径。模型配置项见 [.env.example](.env.example)，默认 `MAAS_MODEL=openpangu-2.1-pro`，并默认关闭深度思考以控制抽取任务的耗时和费用。
 
-真实 MaaS 冒烟验证（2026-12-30，`openpangu-2.1-pro`）：用教材 4 段短摘录和对应小标题运行，Extractor 调用 1 次、耗时 5.35 秒，返回 15 条候选；Validator 规则校验通过 15 条；Merger 去重后 15 条；Query 基于证据回答“激光经纬仪用于艉部下段定位”，引用 1 条证据。两次模型调用共消耗 1,269 tokens，该样例未触发重试。过程见[真实运行协作日志](docs/agent_trace_example.jsonl)。
+整章真实运行（2026-12-30，`openpangu-2.1-pro`）：将用户提供的教材 TXT 中第六章 OCR 初稿按十节对照扫描页校订后送入 Agent，共 **10 次 Extractor + 1 次 Query** 调用；Extractor 返回 **403 条候选**，Validator 规则校验全部通过，Merger 去重后 **402 条**；该轮未触发重试、无未解决文本块，共消耗 **34,467 tokens**。整章日志见[整章真实运行协作日志](docs/agent_trace_full_chapter.jsonl)；4 段短摘录用例见[快速验证日志](docs/agent_trace_example.jsonl)。
 
-这只是一条接口与协作链路冒烟验证，不是抽取准确率评测；重试路径由单元测试覆盖。当前仓库的 47 项测试使用测试桩验证协议、重试、去重、证据约束与 API 请求构造。真实运行结果写入 `docs/_local` 下的协作日志，不把测试桩结果当作模型效果。
+整章 402 条是未经人工复核的候选池，不应直接当作正式图谱或准确率指标；正式问答仍使用经过教材核对的 69 条。重试路径由测试桩和单元测试覆盖，真实整章样例未触发重试。当前仓库的 53 项测试覆盖 Agent 协议、重试、去重、证据约束、生成回答的引用与拒答、密钥脱敏和 API 请求构造；测试桩结果不冒充模型效果。
 
 ## 当前范围与后续
 
 - **数据质量**：原始 76 条结果已逐条做保守审核，并用教材第六章扫描原文核对隔离项和部分保留项。最终 46 条原样保留、23 条修正、7 条继续隔离，形成 69 条默认检索数据；每条修正或隔离结论均附印刷页码和短引文。默认数据已做术语与关系校正，但仍不是工艺专家逐句签审的生产知识库。
 - **抽取范围**：原始实验仅覆盖第六章，本体尚未包含材料牌号、焊接电流等细粒度参数。原始 Notebook 是单模型多提示，不是异构多智能体；新增 Agent 工作流补齐了独立角色、消息协作和失败回传，但仍不是自主规划型开放式多 Agent 系统。
 - **Schema**：原始提示词列出 10 类关系，实际落盘使用 6 类标签，其中 `performs`、`located_at` 不在原提示清单内；清理版代码已显式记录这一差异。新增 Agent 抽取只提示实际的 6 类关系，并由 Validator 强制校验。
-- **检索能力**：已实现本地向量主检索、阈值拒答与关键词回退；当前为单跳三元组召回，尚未实现多跳推理，生成答案的质量也需单独评测。
-- **下一步**：对剩余 46 条保留项做逐句复核；改善“船尾/艉部”等同义术语的召回；扩充独立评测集并重新校准阈值，再研究多证据扩展、重排或加权混合。
+- **检索能力**：已实现本地向量主检索、阈值拒答、关键词回退，以及检索通过后的 `openPangu-2.1-Pro` 带引用回答；无答案题不调用模型。当前为单跳三元组召回，尚未实现多跳推理。
+- **下一步**：对整章 Agent 候选池按与 69 条复核版相同的标准逐条审核；扩充独立评测集并重新校准阈值；继续改善“船尾/艉部”等同义问法和多证据排序。
 
 ## 仓库结构
 
@@ -244,6 +293,7 @@ hull-process-knowledge-graph-rag/
 │  ├─ import_chapter6.cypher         # Neo4j 导入脚本
 │  ├─ retrieval_eval.json            # 30题检索评测集与人工标准证据
 │  ├─ retrieval_eval_results.json    # 三种检索方案的逐题结果
+│  ├─ rag_answer_eval_results.json   # BGE+openPangu端到端回答逐题结果
 │  ├─ kg_triples_reviewed.json       # 教材复核版69条（默认检索数据）
 │  ├─ curation/review_sheet.csv      # 76条逐条结论、页码与原句证据
 │  ├─ curation/cleaning_report.json  # 数量、哈希、修正与隔离记录
@@ -256,25 +306,29 @@ hull-process-knowledge-graph-rag/
 │  ├─ pipeline.py                    # 抽取流水线纯 Python 部分
 │  ├─ llm.py                         # 华为云 MaaS OpenAI兼容客户端
 │  ├─ agents.py                      # 四角色Agent、消息、反馈重试、协作日志
+│  ├─ rag_answer.py                  # BGE证据+openPangu带引用回答
 │  └─ cli.py                         # 命令行检索
 ├─ demo/
 │  ├─ demo_server.py                 # 标准库 HTTP 服务
-│  └─ index.html                     # 离线图谱与证据界面
+│  └─ index.html                     # 图谱、证据与AI回答界面
 ├─ scripts/
 │  ├─ build_vector_index.py          # 编码三元组、生成manifest
 │  ├─ query_vector_index.py          # 单条查询诊断
 │  ├─ evaluate_retrieval.py          # 关键词/向量/混合对照评测
+│  ├─ evaluate_rag_answer.py         # BGE检索→生成→引用/拒答评测
 │  └─ run_multi_agent.py             # 运行MaaS多角色Agent并保存trace
 ├─ notebooks/openpangu_extraction_and_rag.ipynb
 ├─ tests/
 │  ├─ test_kg.py
 │  ├─ test_vector_retrieval.py
 │  ├─ test_curation.py
-│  └─ test_agents.py
+│  ├─ test_agents.py
+│  └─ test_rag_answer.py
 ├─ models/                           # 本地BGE模型（被gitignore，不随仓库分发）
 ├─ docs/original_graph.png
 ├─ docs/demo.png
 ├─ docs/agent_trace_example.jsonl
+├─ docs/agent_trace_full_chapter.jsonl
 ├─ requirements-optional.txt
 ├─ .env.example
 └─ README.md
