@@ -31,8 +31,8 @@ footer{display:flex;justify-content:space-between;gap:20px;margin-top:17px;color
   </section>
   <main class="main">
     <section class="panel">
-      <div class="graph-head"><div class="eyebrow"><b>GRAPH / 01</b>原始抽取结果 · 力导向图</div><div class="legend"><span><i class="sw" style="background:#2bd4c2"></i>实体</span><span><i class="sw" style="background:#ffc46a"></i>召回证据</span></div></div>
-      <div class="graph-wrap"><canvas id="graph"></canvas><div class="graph-badge">悬停节点查看名称</div><div class="graph-note">节点大小 = 关联三元组数　·　仅展示 JSON 原始数据，未做人工修订</div></div>
+      <div class="graph-head"><div class="eyebrow"><b>GRAPH / 01</b>教材复核版 · 力导向图</div><div class="legend"><span><i class="sw" style="background:#2bd4c2"></i>实体</span><span><i class="sw" style="background:#ffc46a"></i>召回证据</span></div></div>
+      <div class="graph-wrap"><canvas id="graph"></canvas><div class="graph-badge">悬停节点查看名称</div><div class="graph-note">节点大小 = 关联三元组数　·　当前展示教材复核版 69 条，原始 76 条另存</div></div>
     </section>
     <section class="panel">
       <div class="ask">
@@ -47,7 +47,7 @@ footer{display:flex;justify-content:space-between;gap:20px;margin-top:17px;color
       </div>
     </section>
   </main>
-  <footer><span><b>数据：</b>第六章船体总装 · 76 条原始抽取结果（保留 OCR 与关系噪声）</span><span><b>运行：</b>本地 CPU · http://127.0.0.1:18200</span></footer>
+  <footer><span><b>数据：</b>第六章船体总装 · 原始抽取 76 条，教材复核版 69 条（默认检索）</span><span><b>运行：</b>本地 CPU · http://127.0.0.1:18200</span></footer>
 </div>
 <script>
 const $=id=>document.getElementById(id), canvas=$('graph'), ctx=canvas.getContext('2d');

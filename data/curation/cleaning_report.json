@@ -1,22 +1,44 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "created_at": "2026-12-29T18:07:36.112360+00:00",
-  "policy": "conservative semantic curation based on relation-type consistency and name reliability; no original textbook text was available, so no unverifiable renames were invented",
+  "updated_at": "2026-12-30T08:03:31.896657+00:00",
+  "policy": "原始抽取永久保留；先用语义与名称可靠性做保守清洗，再用《中级船体装配工工艺学》第六章扫描原文逐条核对隔离记录。只把能由原文直接支持或明确修正的记录纳入默认检索；无法由现有六类关系表达的记录继续隔离。",
   "source_file": "data/kg_triples_multi_agent.json",
   "source_sha256": "5947ecf6027f48d62938cc7286530107cac023ddc5448e9eddf72d73d7f03e74",
   "reviewed_file": "data/kg_triples_reviewed.json",
-  "reviewed_sha256": "48fb21d862a014026ea2216f3df92be70c1f457678954808f40ef1aaf4bb6756",
+  "reviewed_sha256": "d462464953e5195269f422964ab127f13cec7ceb62030515d984a59fda8e9ed3",
   "counts": {
     "raw": 76,
-    "kept": 52,
-    "fixed": 1,
-    "quarantined": 23,
-    "included_in_reviewed": 53
+    "kept": 46,
+    "fixed": 23,
+    "quarantined": 7,
+    "included_in_reviewed": 69
+  },
+  "issue_type_counts": {
+    "direction": 2,
+    "entity_granularity": 1,
+    "none": 46,
+    "ocr": 7,
+    "ocr+relation_type": 3,
+    "relation_type": 17
+  },
+  "textbook_source": {
+    "title": "中级船体装配工工艺学",
+    "author": "金仲达",
+    "publisher": "哈尔滨工程大学出版社",
+    "edition": "2007年4月第1版",
+    "chapter": "第六章 船体总装配（印刷页143–171）",
+    "filename": "中级船体装配工工艺学_11934890.pdf",
+    "sha256": "0ff132d1e8207c5d2dd32a4f6f754707e26b76185a8ae0f756a135f25fb904d2",
+    "pages": 192,
+    "printed_to_pdf_offset": 7,
+    "verification": "扫描页人工阅读核对；引用为短句证据，不随仓库分发教材全文或页面图像。"
   },
   "changes": [
     {
       "triple_id": "T0001",
       "action": "fixed",
+      "issue_type": "ocr",
       "before": {
         "head": "船台",
         "relation": "uses",
@@ -31,125 +53,545 @@
         "tail": "焊接电源设备",
         "confidence": 0.9
       },
-      "reason": "“煤接”为“焊接”的明显OCR错字；保留原关系与置信度"
+      "reason": "“煤接”为“焊接”的OCR误识别；修订后与教材原句一致。",
+      "evidence_page": "143",
+      "evidence_quote": "作为总装场所的船台或船坞，都配备有大型吊车，焊接电源设备、各种能源供应设施和辅助设施。"
+    },
+    {
+      "triple_id": "T0003",
+      "action": "fixed",
+      "issue_type": "relation_type",
+      "before": {
+        "head": "总段建造",
+        "relation": "composes",
+        "tail": "机舱分段",
+        "confidence": 0.9
+      },
+      "after": {
+        "triple_id": "T0003",
+        "source_index": 3,
+        "head": "总段建造",
+        "relation": "uses",
+        "tail": "机舱分段",
+        "confidence": 0.9
+      },
+      "reason": "教材说明总段建造以机舱分段作定位基准；不是组成关系，关系改为 uses。",
+      "evidence_page": "144",
+      "evidence_quote": "总装时，将舾装工作量大、周期长的机舱分段作为定位基准段先吊上船台，再依次向船艏艉吊装其余各总段。"
+    },
+    {
+      "triple_id": "T0004",
+      "action": "fixed",
+      "issue_type": "relation_type",
+      "before": {
+        "head": "层式建造",
+        "relation": "composes",
+        "tail": "底部分段",
+        "confidence": 0.9
+      },
+      "after": {
+        "triple_id": "T0004",
+        "source_index": 4,
+        "head": "层式建造",
+        "relation": "uses",
+        "tail": "底部分段",
+        "confidence": 0.9
+      },
+      "reason": "底部分段是层式建造的基础，不是其组成部分；关系改为 uses。",
+      "evidence_page": "144",
+      "evidence_quote": "这是以底部分段作为建造的基础，以机舱分段作为基准段，将全船在高度方向分为三个层次，由下向上按层依次进行合拢。"
+    },
+    {
+      "triple_id": "T0005",
+      "action": "fixed",
+      "issue_type": "relation_type",
+      "before": {
+        "head": "塔式建造",
+        "relation": "composes",
+        "tail": "基准段",
+        "confidence": 0.9
+      },
+      "after": {
+        "triple_id": "T0005",
+        "source_index": 5,
+        "head": "塔式建造",
+        "relation": "uses",
+        "tail": "基准段",
+        "confidence": 0.9
+      },
+      "reason": "塔式建造先选定并使用基准段定位；不是组成关系，关系改为 uses。",
+      "evidence_page": "145",
+      "evidence_quote": "先在靠近机舱前端选定一个底部分段作为基准段，首先吊上船台定位。"
+    },
+    {
+      "triple_id": "T0006",
+      "action": "fixed",
+      "issue_type": "relation_type",
+      "before": {
+        "head": "岛式建造",
+        "relation": "composes",
+        "tail": "建造区",
+        "confidence": 0.9
+      },
+      "after": {
+        "triple_id": "T0006",
+        "source_index": 6,
+        "head": "岛式建造",
+        "relation": "uses",
+        "tail": "建造区",
+        "confidence": 0.9
+      },
+      "reason": "岛式建造在多个建造区同时作业；工程上记为 uses，不是建造方法由建造区组成。",
+      "evidence_page": "145",
+      "evidence_quote": "它将船体在船台上划分成2～3个建造区，俗称为岛。每区选定一个基准分段按塔式同时进行总装作业。"
+    },
+    {
+      "triple_id": "T0011",
+      "action": "fixed",
+      "issue_type": "relation_type",
+      "before": {
+        "head": "船台拉桩",
+        "relation": "composes",
+        "tail": "预埋槽钢",
+        "confidence": 0.8
+      },
+      "after": {
+        "triple_id": "T0011",
+        "source_index": 11,
+        "head": "船台拉桩",
+        "relation": "connects_to",
+        "tail": "预埋槽钢",
+        "confidence": 0.8
+      },
+      "reason": "原文明确为连接关系，原保留项的 composes 应改为 connects_to。",
+      "evidence_page": "146",
+      "evidence_quote": "船台拉桩牢固连接于船台预埋的槽钢上，位于船台中心线及其两侧，俗称“地牛”。"
+    },
+    {
+      "triple_id": "T0014",
+      "action": "fixed",
+      "issue_type": "entity_granularity",
+      "before": {
+        "head": "作业台车",
+        "relation": "located_at",
+        "tail": "行走台车",
+        "confidence": 0.8
+      },
+      "after": {
+        "triple_id": "T0014",
+        "source_index": 14,
+        "head": "舱内吊杆式作业台",
+        "relation": "located_at",
+        "tail": "行走台车",
+        "confidence": 0.8
+      },
+      "reason": "原文只说明舱内吊杆式作业台设置在行走台车上；原主语“作业台车”范围过宽，改为原文具体类型。",
+      "evidence_page": "147",
+      "evidence_quote": "图6-9(a)是一种舱内吊杆式作业台。它是在行走台车上设置立柱和悬臂梁，梁的顶端为作业箱。"
+    },
+    {
+      "triple_id": "T0018",
+      "action": "fixed",
+      "issue_type": "direction",
+      "before": {
+        "head": "临时支撑",
+        "relation": "uses",
+        "tail": "分总段",
+        "confidence": 0.9
+      },
+      "after": {
+        "triple_id": "T0018",
+        "source_index": 18,
+        "head": "分总段",
+        "relation": "uses",
+        "tail": "临时支撑",
+        "confidence": 0.9
+      },
+      "reason": "原文是分（总）段使用临时支撑，原三元组主客方向颠倒；改为分总段 uses 临时支撑。",
+      "evidence_page": "150",
+      "evidence_quote": "临时支撑用于总装时对分（总）段的临时加强，或作为分段安装时的支承和依靠。"
+    },
+    {
+      "triple_id": "T0028",
+      "action": "fixed",
+      "issue_type": "direction",
+      "before": {
+        "head": "分段划分图",
+        "relation": "uses",
+        "tail": "深化分段划分图",
+        "confidence": 0.8
+      },
+      "after": {
+        "triple_id": "T0028",
+        "source_index": 28,
+        "head": "深化分段划分图",
+        "relation": "uses",
+        "tail": "分段划分图",
+        "confidence": 0.8
+      },
+      "reason": "原文说明深化图以原分段划分图为基础，原方向颠倒；改为深化分段划分图 uses 分段划分图。",
+      "evidence_page": "152",
+      "evidence_quote": "分段划分图的深化：在分段划分图的基础上，将其内容进一步深化。"
+    },
+    {
+      "triple_id": "T0032",
+      "action": "fixed",
+      "issue_type": "relation_type",
+      "before": {
+        "head": "底部分段",
+        "relation": "composes",
+        "tail": "舷侧分段",
+        "confidence": 0.85
+      },
+      "after": {
+        "triple_id": "T0032",
+        "source_index": 32,
+        "head": "底部分段",
+        "relation": "connects_to",
+        "tail": "舷侧分段",
+        "confidence": 0.85
+      },
+      "reason": "教材明确舷侧分段与底部分段连接，不是组成关系；关系改为 connects_to。",
+      "evidence_page": "161",
+      "evidence_quote": "检查与之连接的底部分段外板边缘，必要时用火工进行矫正。"
+    },
+    {
+      "triple_id": "T0033",
+      "action": "fixed",
+      "issue_type": "ocr",
+      "before": {
+        "head": "脑部立体分段",
+        "relation": "connects_to",
+        "tail": "吊装顺序",
+        "confidence": 0.75
+      },
+      "after": {
+        "triple_id": "T0033",
+        "source_index": 33,
+        "head": "艉部立体分段",
+        "relation": "connects_to",
+        "tail": "吊装顺序",
+        "confidence": 0.75
+      },
+      "reason": "教材记作“艉部立体分段”；原“脑部”为OCR误识别，保留其与吊装顺序的关联。",
+      "evidence_page": "154",
+      "evidence_quote": "当202～402半立体分段合拢后，即可吊装101b、101a和201各艉部立体分段，使推进器和舵系在下水前能顺利进行验收。"
+    },
+    {
+      "triple_id": "T0039",
+      "action": "fixed",
+      "issue_type": "ocr",
+      "before": {
+        "head": "精度要求",
+        "relation": "requires",
+        "tail": "方向分段误差≤4mm",
+        "confidence": 0.9
+      },
+      "after": {
+        "triple_id": "T0039",
+        "source_index": 39,
+        "head": "精度要求",
+        "relation": "requires",
+        "tail": "首尾方向、分段和船台肋骨线误差≤4mm",
+        "confidence": 0.9
+      },
+      "reason": "补全原尾实体漏掉的“首尾”“分段和船台肋骨线”限定，保留 requires。",
+      "evidence_page": "156",
+      "evidence_quote": "底部分段在总合拢中应达到下列精度要求：首尾方向、分段和船台肋骨线误差不超过±4mm。"
+    },
+    {
+      "triple_id": "T0041",
+      "action": "fixed",
+      "issue_type": "relation_type",
+      "before": {
+        "head": "分段合拢",
+        "relation": "connects_to",
+        "tail": "纵向对合线",
+        "confidence": 0.7
+      },
+      "after": {
+        "triple_id": "T0041",
+        "source_index": 41,
+        "head": "分段合拢",
+        "relation": "uses",
+        "tail": "纵向对合线",
+        "confidence": 0.7
+      },
+      "reason": "纵向对合线是合拢定位的依据，关系应为 uses 而非 connects_to。",
+      "evidence_page": "158",
+      "evidence_quote": "分段装焊结束后，在焊缝两侧作出对合线，拆除连接钢板，使左右段分离，吊上船台，按对合线并正确定位后即可无余量合拢。"
+    },
+    {
+      "triple_id": "T0043",
+      "action": "fixed",
+      "issue_type": "ocr+relation_type",
+      "before": {
+        "head": "纵向缝合拢",
+        "relation": "composes",
+        "tail": "临时连接措施",
+        "confidence": 0.65
+      },
+      "after": {
+        "triple_id": "T0043",
+        "source_index": 43,
+        "head": "底部分段纵缝合拢",
+        "relation": "uses",
+        "tail": "小块钢板临时连接",
+        "confidence": 0.65
+      },
+      "reason": "教材节标题为“底部分段的纵缝合拢”；该工序用小块钢板临时连接，不是由临时连接措施组成。",
+      "evidence_page": "158",
+      "evidence_quote": "中间用小块钢板临时连接，在接缝处用色漆圈目标注该处不予焊接。"
+    },
+    {
+      "triple_id": "T0044",
+      "action": "fixed",
+      "issue_type": "relation_type",
+      "before": {
+        "head": "底部分段",
+        "relation": "composes",
+        "tail": "舱壁分段",
+        "confidence": 0.9
+      },
+      "after": {
+        "triple_id": "T0044",
+        "source_index": 44,
+        "head": "底部分段",
+        "relation": "connects_to",
+        "tail": "舱壁分段",
+        "confidence": 0.9
+      },
+      "reason": "底部分段与舱壁分段为连接装配关系，不是组成关系；关系改为 connects_to。",
+      "evidence_page": "159",
+      "evidence_quote": "将横舱壁吊上底部分段插入靠板内。用松紧螺丝将舱壁与底部分段拉紧，初步固定。"
+    },
+    {
+      "triple_id": "T0058",
+      "action": "fixed",
+      "issue_type": "ocr",
+      "before": {
+        "head": "舷侧分段",
+        "relation": "uses",
+        "tail": "水平标杆",
+        "confidence": 0.8
+      },
+      "after": {
+        "triple_id": "T0058",
+        "source_index": 58,
+        "head": "舷侧分段",
+        "relation": "uses",
+        "tail": "高度标杆",
+        "confidence": 0.8
+      },
+      "reason": "教材术语为“高度标杆”，原“水平标杆”是OCR误识别；关系仍为 uses。",
+      "evidence_page": "162",
+      "evidence_quote": "当舷侧分段无假舱壁作为依靠时，可用高度标杆为依据，用水平软管测量。"
+    },
+    {
+      "triple_id": "T0060",
+      "action": "fixed",
+      "issue_type": "relation_type",
+      "before": {
+        "head": "船台合拢",
+        "relation": "performs",
+        "tail": "精度要求",
+        "confidence": 0.8
+      },
+      "after": {
+        "triple_id": "T0060",
+        "source_index": 60,
+        "head": "船台合拢",
+        "relation": "requires",
+        "tail": "精度要求",
+        "confidence": 0.8
+      },
+      "reason": "总合拢应达到精度要求，是条件约束而非工序执行的动作；关系改为 requires。",
+      "evidence_page": "156",
+      "evidence_quote": "底部分段在总合拢中应达到下列精度要求：首尾方向、分段和船台肋骨线误差不超过±4mm。"
+    },
+    {
+      "triple_id": "T0065",
+      "action": "fixed",
+      "issue_type": "relation_type",
+      "before": {
+        "head": "上甲板合拢",
+        "relation": "connects_to",
+        "tail": "松紧螺丝调整",
+        "confidence": 0.8
+      },
+      "after": {
+        "triple_id": "T0065",
+        "source_index": 65,
+        "head": "上甲板合拢",
+        "relation": "uses",
+        "tail": "松紧螺丝调整",
+        "confidence": 0.8
+      },
+      "reason": "松紧螺丝是上甲板合拢时使用的调整工具，关系改为 uses。",
+      "evidence_page": "164",
+      "evidence_quote": "分段在宽度方向可借横向装置在甲板上的松紧螺丝进行调整，使甲板对准舷侧分段上的甲板位置线。"
+    },
+    {
+      "triple_id": "T0066",
+      "action": "fixed",
+      "issue_type": "relation_type",
+      "before": {
+        "head": "甲板分段",
+        "relation": "composes",
+        "tail": "构架位置线",
+        "confidence": 0.7
+      },
+      "after": {
+        "triple_id": "T0066",
+        "source_index": 66,
+        "head": "甲板分段",
+        "relation": "uses",
+        "tail": "构架位置线",
+        "confidence": 0.7
+      },
+      "reason": "构架位置线是甲板分段合拢时画设并使用的定位线，不是其组成部分；关系改为 uses。",
+      "evidence_page": "163",
+      "evidence_quote": "如为中段甲板，还应在甲板边缘画出构架位置线和对合线。"
+    },
+    {
+      "triple_id": "T0071",
+      "action": "fixed",
+      "issue_type": "ocr",
+      "before": {
+        "head": "艄段合拢",
+        "relation": "composes",
+        "tail": "二次定位",
+        "confidence": 0.9
+      },
+      "after": {
+        "triple_id": "T0071",
+        "source_index": 71,
+        "head": "艏总段合拢",
+        "relation": "composes",
+        "tail": "二次定位",
+        "confidence": 0.9
+      },
+      "reason": "教材为“艏总段的合拢”；二次定位是其中工序，原“艄段”是OCR误识别。",
+      "evidence_page": "166",
+      "evidence_quote": "总段余量切割后，借外板和甲板上的松紧螺丝，有时在吊车的配合下，将总段徐徐拉拢。在长、宽、高三个方向进行二次定位。"
+    },
+    {
+      "triple_id": "T0072",
+      "action": "fixed",
+      "issue_type": "ocr+relation_type",
+      "before": {
+        "head": "艄段合拢",
+        "relation": "requires",
+        "tail": "松紧螺丝",
+        "confidence": 0.9
+      },
+      "after": {
+        "triple_id": "T0072",
+        "source_index": 72,
+        "head": "艏总段合拢",
+        "relation": "uses",
+        "tail": "松紧螺丝",
+        "confidence": 0.9
+      },
+      "reason": "教材为“艏总段的合拢”，松紧螺丝是使用工具而非要求对象；名称和关系一并修正。",
+      "evidence_page": "165",
+      "evidence_quote": "在甲板和外板上用松紧螺丝将艏段拉住。"
+    },
+    {
+      "triple_id": "T0073",
+      "action": "fixed",
+      "issue_type": "ocr",
+      "before": {
+        "head": "艇部下段定位",
+        "relation": "uses",
+        "tail": "悬线锤",
+        "confidence": 0.9
+      },
+      "after": {
+        "triple_id": "T0073",
+        "source_index": 73,
+        "head": "艉部下段定位",
+        "relation": "uses",
+        "tail": "悬线锤",
+        "confidence": 0.9
+      },
+      "reason": "教材标题为“艉部下段的合拢/艉部下段定位”；原“艇部”为OCR误识别，关系 uses 有依据。",
+      "evidence_page": "167",
+      "evidence_quote": "悬线锤或用激光经纬仪测量外板和舵机平台上前后中心线与船台中心线的偏差。"
+    },
+    {
+      "triple_id": "T0074",
+      "action": "fixed",
+      "issue_type": "ocr",
+      "before": {
+        "head": "艇部下段定位",
+        "relation": "uses",
+        "tail": "激光经纬仪",
+        "confidence": 0.9
+      },
+      "after": {
+        "triple_id": "T0074",
+        "source_index": 74,
+        "head": "艉部下段定位",
+        "relation": "uses",
+        "tail": "激光经纬仪",
+        "confidence": 0.9
+      },
+      "reason": "与T0073同一原句；教材为“艉部下段定位”，原“艇部”为OCR误识别。",
+      "evidence_page": "167",
+      "evidence_quote": "悬线锤或用激光经纬仪测量外板和舵机平台上前后中心线与船台中心线的偏差。"
     }
   ],
   "quarantined": [
     {
-      "triple_id": "T0003",
-      "issue_type": "relation_type",
-      "reason": "“总段建造”是建造方法，“机舱分段”是实体，composes 关系需原文确认"
-    },
-    {
-      "triple_id": "T0004",
-      "issue_type": "relation_type",
-      "reason": "“层式建造”与“底部分段”的组成关系需原文确认"
-    },
-    {
-      "triple_id": "T0005",
-      "issue_type": "relation_type",
-      "reason": "“塔式建造”与“基准段”的组成关系需原文确认"
-    },
-    {
-      "triple_id": "T0006",
-      "issue_type": "relation_type",
-      "reason": "“岛式建造”与“建造区”的组成关系需原文确认"
-    },
-    {
-      "triple_id": "T0014",
-      "issue_type": "relation_type",
-      "reason": "“作业台车 located_at 行走台车”不是清晰的位置关系"
-    },
-    {
-      "triple_id": "T0018",
-      "issue_type": "direction",
-      "reason": "“临时支撑 uses 分总段”的使用方向与语义需原文确认"
-    },
-    {
-      "triple_id": "T0028",
-      "issue_type": "direction",
-      "reason": "“分段划分图 uses 深化分段划分图”的层次方向需原文确认"
-    },
-    {
-      "triple_id": "T0032",
-      "issue_type": "relation_type",
-      "reason": "“底部分段 composes 舷侧分段”把并列的船体分段写成包含关系"
-    },
-    {
-      "triple_id": "T0033",
-      "issue_type": "ocr",
-      "reason": "“脑部立体分段”名称疑似OCR错误，未确认标准写法"
-    },
-    {
-      "triple_id": "T0043",
-      "issue_type": "ocr",
-      "reason": "“纵向缝合拢”名称疑似OCR错误，未确认标准写法"
-    },
-    {
-      "triple_id": "T0044",
-      "issue_type": "relation_type",
-      "reason": "“底部分段 composes 舱壁分段”的组成关系需原文确认"
-    },
-    {
       "triple_id": "T0049",
       "issue_type": "relation_type",
-      "reason": "“舷侧分段 composes 定位焊”把分段与工艺写成组成关系"
+      "reason": "教材只说舷侧分段定位后进行定位焊，没有“分段由定位焊组成”的组成关系；现有关系体系下维持隔离。",
+      "evidence_page": "162",
+      "evidence_quote": "舷侧分段定位后，即可进行定位焊。"
     },
     {
       "triple_id": "T0052",
       "issue_type": "relation_type",
-      "reason": "“定位焊 composes 假舱壁”把工艺与结构写成组成关系"
+      "reason": "教材说在底部分段上装设假舱壁供舷侧分段依靠；不是定位焊由假舱壁组成，原头尾关系不成立。",
+      "evidence_page": "161",
+      "evidence_quote": "根据需要，在底部分段上装设假舱壁，同时画好相应水平线，在横舱壁和假舱壁上的适当位置设置供挂松紧螺丝的眼板。"
     },
     {
       "triple_id": "T0054",
       "issue_type": "relation_type",
-      "reason": "“余量画线 composes 马板”把工艺与工具写成组成关系"
+      "reason": "教材对应事实是舷侧分段套割时用马板压紧外板；原“余量画线 composes 马板”把主体和关系写错，且该情形原文明确“不需画线”，维持隔离。",
+      "evidence_page": "162",
+      "evidence_quote": "当接缝处外板相叠时，先用马板将舷侧与底部的外板压紧，同时在接缝两端用定位焊临时固定，或焊上临时托板。"
     },
     {
       "triple_id": "T0057",
       "issue_type": "relation_type",
-      "reason": "“定位焊 requires 水平软管”关系类型可疑"
+      "reason": "水平软管用于舷侧分段高度检查，不是定位焊的必要条件；原头尾关系无依据。",
+      "evidence_page": "162",
+      "evidence_quote": "当舷侧分段无假舱壁作为依靠时，可用高度标杆为依据，用水平软管测量。"
     },
     {
       "triple_id": "T0059",
       "issue_type": "relation_type",
-      "reason": "“甲板分段 composes 船台合拢”把分段与工序写成组成关系"
-    },
-    {
-      "triple_id": "T0066",
-      "issue_type": "relation_type",
-      "reason": "“甲板分段 composes 构架位置线”把实体与线写成组成关系"
+      "reason": "教材说明甲板分段在船台合拢阶段的吊装次序，不是其组成者；composes 关系不成立。",
+      "evidence_page": "163",
+      "evidence_quote": "由于骨架形式和分段结构的不同，甲板分段的船台合拢方式和余量画线方法也不同。通常是在舷侧分段合拢之后再吊装甲板分段。"
     },
     {
       "triple_id": "T0067",
-      "issue_type": "ocr",
-      "reason": "“脑舰段”名称疑似OCR错误，且 composes 关系可疑"
-    },
-    {
-      "triple_id": "T0071",
-      "issue_type": "ocr",
-      "reason": "“艄段合拢”名称疑似OCR错误，未确认是艏段或艉段"
-    },
-    {
-      "triple_id": "T0072",
-      "issue_type": "ocr",
-      "reason": "“艄段合拢”名称疑似OCR错误，未确认标准写法"
-    },
-    {
-      "triple_id": "T0073",
-      "issue_type": "ocr",
-      "reason": "“艇部下段定位”名称疑似OCR错误"
-    },
-    {
-      "triple_id": "T0074",
-      "issue_type": "ocr",
-      "reason": "“艇部下段定位”名称疑似OCR错误"
+      "issue_type": "ocr+relation_type",
+      "reason": "教材标题和正文均为“艏艉段”，原“脑舰段”是OCR误识别；但原文没有“艏艉段组成船台合拢”的关系，维持隔离。",
+      "evidence_page": "165",
+      "evidence_quote": "艏艉段的船台合拢方式有两种：中小型船舶以总段形式在船台合拢。"
     },
     {
       "triple_id": "T0075",
       "issue_type": "relation_type",
-      "reason": "数值间距“50-100mm间距”不是位置，located_at 关系类型不成立"
+      "reason": "50～100mm是艉部下段首次定位后与相邻分段的间距，并非“分段余量画线切割”所在位置；located_at 不成立，维持隔离。",
+      "evidence_page": "169",
+      "evidence_quote": "第一次定位后，艉部下段与已合拢的相邻分段相距50～100mm。用与艏部分段相同的方法进行余量画线和切割。"
     }
   ],
-  "evaluation_note": "retrieval_eval.json now uses stable triple_id. E10 and P09 were replaced because their original evidence T0075/T0073/T0074 were quarantined; E01 no longer expects T0074. Earlier 30-question raw-data metrics remain historical baseline only."
+  "evaluation_note": "T0073、T0074修复后，恢复E01的T0074标准证据；P09保留原题位并改用符合教材术语的“船尾下段定位”问法，标准证据为T0073、T0074。T0075仍无直接支持，E10保留替代题。其余题目的标准答案按最终69条清洗版核对。"
 }

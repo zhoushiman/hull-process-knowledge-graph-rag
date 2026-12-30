@@ -24,6 +24,38 @@
     "confidence": 0.9
   },
   {
+    "triple_id": "T0003",
+    "source_index": 3,
+    "head": "总段建造",
+    "relation": "uses",
+    "tail": "机舱分段",
+    "confidence": 0.9
+  },
+  {
+    "triple_id": "T0004",
+    "source_index": 4,
+    "head": "层式建造",
+    "relation": "uses",
+    "tail": "底部分段",
+    "confidence": 0.9
+  },
+  {
+    "triple_id": "T0005",
+    "source_index": 5,
+    "head": "塔式建造",
+    "relation": "uses",
+    "tail": "基准段",
+    "confidence": 0.9
+  },
+  {
+    "triple_id": "T0006",
+    "source_index": 6,
+    "head": "岛式建造",
+    "relation": "uses",
+    "tail": "建造区",
+    "confidence": 0.9
+  },
+  {
     "triple_id": "T0007",
     "source_index": 7,
     "head": "纵向倾斜船台和造船坞中的工艺装备",
@@ -59,7 +91,7 @@
     "triple_id": "T0011",
     "source_index": 11,
     "head": "船台拉桩",
-    "relation": "composes",
+    "relation": "connects_to",
     "tail": "预埋槽钢",
     "confidence": 0.8
   },
@@ -78,6 +110,14 @@
     "relation": "composes",
     "tail": "可调式脚手架",
     "confidence": 0.9
+  },
+  {
+    "triple_id": "T0014",
+    "source_index": 14,
+    "head": "舱内吊杆式作业台",
+    "relation": "located_at",
+    "tail": "行走台车",
+    "confidence": 0.8
   },
   {
     "triple_id": "T0015",
@@ -101,6 +141,14 @@
     "head": "分段",
     "relation": "composes",
     "tail": "结构装配焊接分段",
+    "confidence": 0.9
+  },
+  {
+    "triple_id": "T0018",
+    "source_index": 18,
+    "head": "分总段",
+    "relation": "uses",
+    "tail": "临时支撑",
     "confidence": 0.9
   },
   {
@@ -176,6 +224,14 @@
     "confidence": 0.9
   },
   {
+    "triple_id": "T0028",
+    "source_index": 28,
+    "head": "深化分段划分图",
+    "relation": "uses",
+    "tail": "分段划分图",
+    "confidence": 0.8
+  },
+  {
     "triple_id": "T0029",
     "source_index": 29,
     "head": "深化分段划分图",
@@ -198,6 +254,22 @@
     "relation": "connects_to",
     "tail": "吊装程序",
     "confidence": 0.9
+  },
+  {
+    "triple_id": "T0032",
+    "source_index": 32,
+    "head": "底部分段",
+    "relation": "connects_to",
+    "tail": "舷侧分段",
+    "confidence": 0.85
+  },
+  {
+    "triple_id": "T0033",
+    "source_index": 33,
+    "head": "艉部立体分段",
+    "relation": "connects_to",
+    "tail": "吊装顺序",
+    "confidence": 0.75
   },
   {
     "triple_id": "T0034",
@@ -244,7 +316,7 @@
     "source_index": 39,
     "head": "精度要求",
     "relation": "requires",
-    "tail": "方向分段误差≤4mm",
+    "tail": "首尾方向、分段和船台肋骨线误差≤4mm",
     "confidence": 0.9
   },
   {
@@ -259,7 +331,7 @@
     "triple_id": "T0041",
     "source_index": 41,
     "head": "分段合拢",
-    "relation": "connects_to",
+    "relation": "uses",
     "tail": "纵向对合线",
     "confidence": 0.7
   },
@@ -270,6 +342,22 @@
     "relation": "performs",
     "tail": "控制焊接变形",
     "confidence": 0.75
+  },
+  {
+    "triple_id": "T0043",
+    "source_index": 43,
+    "head": "底部分段纵缝合拢",
+    "relation": "uses",
+    "tail": "小块钢板临时连接",
+    "confidence": 0.65
+  },
+  {
+    "triple_id": "T0044",
+    "source_index": 44,
+    "head": "底部分段",
+    "relation": "connects_to",
+    "tail": "舱壁分段",
+    "confidence": 0.9
   },
   {
     "triple_id": "T0045",
@@ -348,14 +436,14 @@
     "source_index": 58,
     "head": "舷侧分段",
     "relation": "uses",
-    "tail": "水平标杆",
+    "tail": "高度标杆",
     "confidence": 0.8
   },
   {
     "triple_id": "T0060",
     "source_index": 60,
     "head": "船台合拢",
-    "relation": "performs",
+    "relation": "requires",
     "tail": "精度要求",
     "confidence": 0.8
   },
@@ -395,9 +483,17 @@
     "triple_id": "T0065",
     "source_index": 65,
     "head": "上甲板合拢",
-    "relation": "connects_to",
+    "relation": "uses",
     "tail": "松紧螺丝调整",
     "confidence": 0.8
+  },
+  {
+    "triple_id": "T0066",
+    "source_index": 66,
+    "head": "甲板分段",
+    "relation": "uses",
+    "tail": "构架位置线",
+    "confidence": 0.7
   },
   {
     "triple_id": "T0068",
@@ -422,5 +518,37 @@
     "relation": "performs",
     "tail": "对称焊接",
     "confidence": 0.8
+  },
+  {
+    "triple_id": "T0071",
+    "source_index": 71,
+    "head": "艏总段合拢",
+    "relation": "composes",
+    "tail": "二次定位",
+    "confidence": 0.9
+  },
+  {
+    "triple_id": "T0072",
+    "source_index": 72,
+    "head": "艏总段合拢",
+    "relation": "uses",
+    "tail": "松紧螺丝",
+    "confidence": 0.9
+  },
+  {
+    "triple_id": "T0073",
+    "source_index": 73,
+    "head": "艉部下段定位",
+    "relation": "uses",
+    "tail": "悬线锤",
+    "confidence": 0.9
+  },
+  {
+    "triple_id": "T0074",
+    "source_index": 74,
+    "head": "艉部下段定位",
+    "relation": "uses",
+    "tail": "激光经纬仪",
+    "confidence": 0.9
   }
 ]

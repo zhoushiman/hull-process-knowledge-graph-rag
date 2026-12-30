@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "created_at": "2026-12-29T18:09:12.537226+00:00",
+  "created_at": "2026-12-30T08:08:04.654458+00:00",
   "model_name": "BAAI/bge-small-zh-v1.5",
   "model_config_sha256": "3853a7979202c348751b753e36f579c41d8da7d36af617d3d907e1fc9b441f2a",
-  "source_triples_sha256": "48fb21d862a014026ea2216f3df92be70c1f457678954808f40ef1aaf4bb6756",
-  "count": 53,
+  "source_triples_sha256": "d462464953e5195269f422964ab127f13cec7ceb62030515d984a59fda8e9ed3",
+  "count": 69,
   "dimension": 512,
   "dtype": "float32",
   "normalized": true,
   "similarity": "cosine = dot product of normalized vectors",
   "index_file": "triple_embeddings.npy",
-  "index_sha256": "246ef7345a5e17aa8232836492f3e612541a5ce60511dfdf39702128262aeba3"
+  "index_sha256": "c24bb0bb64a4e556c390764c39ab385882bbc782354de3777b7e3c9f17f48b5c"
 }
