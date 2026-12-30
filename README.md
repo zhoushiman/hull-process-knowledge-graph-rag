@@ -26,7 +26,8 @@ flowchart LR
 ```
 
 - **领域本体**：设计 13 类实体、10 类候选关系，覆盖分段、基准线、支承装置、吊装/测量/调整工具、定位/画线/焊接/装配方法、公差/尺寸/质量标准。
-- **抽取流水线**：四个角色共享同一个 openPangu-7B 实例，通过不同提示与规则完成抽取、校验、合并和低置信度澄清，属于单模型多提示 + 规则后处理。
+- **原始抽取流水线**：公开的原始实验记录中，四个角色共享同一个 openPangu-7B 实例，按固定顺序完成抽取、校验、合并和低置信度澄清，属于单模型多提示 + 规则后处理。
+- **多角色 Agent 协作**：新增 [agents.py](hullkg/agents.py) 与 [MaaS 客户端](hullkg/llm.py)。Extractor、Validator、Merger、Query 四个独立 Agent 持有各自的 inbox/outbox 状态，通过消息协议协作；抽取或校验失败时，Validator 将具体问题退回 Extractor，最多重试 2 次，全过程写入 JSONL 协作日志。
 - **知识存储**：[原始抽取 JSON](data/kg_triples_multi_agent.json) 保留 76 条历史结果；[复核版 JSON](data/kg_triples_reviewed.json) 提供 69 条默认检索证据；[Neo4j Cypher 脚本](data/import_chapter6.cypher) 包含原始 98 条节点语句与 76 条关系语句，可直接导入 Browser。
 - **KG-RAG**：默认将问题与复核版 69 条三元组分别编码为 512 维向量，按余弦相似度取 Top-5 证据；Top-1 低于 0.67 时返回“证据不足”，不交给模型硬答；模型或索引缺失时自动回退 jieba 关键词检索。
 - **数据复核**：对照《中级船体装配工工艺学》第六章扫描原文，逐条核对原隔离记录，并将可确认的 OCR 名称、关系类型、方向和若干原保留项错误写入可追溯审核表。
@@ -155,7 +156,7 @@ python -m hullkg.cli --stats
 python -m unittest discover -s tests -v
 ```
 
-当前 28 项测试通过，覆盖原始数据、检索、prompt、Notebook 输出保护、向量相似度排序、阈值放行与拒答，以及教材复核版的稳定 ID、审核表计数、文件哈希和原句证据完整性。真实模型指标由 `scripts/evaluate_retrieval.py` 在 30 题评测集上复现，结果明细保存在 `data/retrieval_eval_results.json`。
+当前 40 项测试通过，覆盖原始数据、检索、prompt、Notebook 输出保护、向量相似度排序、阈值放行与拒答、教材复核版的稳定 ID、审核表计数、文件哈希和原句证据完整性，以及 Agent 消息协议、校验回传、重试上限、合并去重、Query 证据约束和 MaaS 请求构造。真实模型指标由 `scripts/evaluate_retrieval.py` 在 30 题评测集上复现，结果明细保存在 `data/retrieval_eval_results.json`。
 
 ```powershell
 python scripts\build_vector_index.py
@@ -183,11 +184,51 @@ MATCH p=()-[r:uses]->(n:Entity {name:'激光经纬仪'}) RETURN p;
 
 > 中文语料与模型权重不随仓库分发。重新执行抽取 notebook 时，复现结果会另存到 `data/kg_triples_reproduced.json`，原始的 `data/kg_triples_multi_agent.json` 保持不变，便于对照和回溯。
 
+## 多角色 Agent 协作（openPangu-2.1-Pro API）
+
+原始 Notebook 的四个角色共享一个模型实例并按固定顺序运行。新增的 Agent 工作流保留同一模型服务，但把角色拆成独立对象，并增加状态、消息和失败回传循环：
+
+```mermaid
+flowchart LR
+    T[教材文本块] --> E[ExtractorAgent<br/>调用 MaaS 抽取]
+    E -->|候选三元组| V[ValidatorAgent<br/>规则校验工具]
+    V -->|校验问题 + 原候选| E
+    V -->|通过批次| M[MergerAgent<br/>实体归一与去重]
+    M -->|合并结果| Q[QueryAgent<br/>检索证据并生成回答]
+```
+
+- **独立状态**：每个 Agent 都有自己的 `inbox`、`outbox`、LLM 调用计数和阶段元数据；消息包含发送者、接收者、类型与载荷。
+- **反馈回环**：Validator 会检查 JSON 解析、实体非空、关系白名单、自反、置信度等；不通过就把问题退回 Extractor，最多重试 2 次，仍不通过则记录为未解决。
+- **工具与模型分工**：Extractor 和 Query 调用 `openPangu-2.1-Pro`；Validator 和 Merger 使用确定性规则工具，便于复现与审计。
+- **协作日志**：逐条写入 `message`、`llm_call`、`validation`、`retry_scheduled`、`retry_exhausted`、`merge_completed` 等事件。
+- **安全配置**：API Key 只从环境变量 `MAAS_API_KEY` 或本地 `.env` 读取；`.env` 已被 `.gitignore` 忽略，错误信息和日志不会输出 Key。
+
+华为云 MaaS 的 `openPangu-2.1-Pro` 预置服务目前仅支持“西南-贵阳一”区域；需要先实名认证、配置 MaaS 委托授权并开通预置服务。
+
+配置并运行：
+
+```powershell
+Copy-Item .env.example .env
+# 编辑 .env，填入华为云 MaaS API Key
+python scripts\run_multi_agent.py --check-config
+python scripts\run_multi_agent.py --input <你的第六章文本.txt> --question "激光经纬仪有什么用途？"
+```
+
+也可以只抽取、不提问：
+
+```powershell
+python scripts\run_multi_agent.py --input <你的第六章文本.txt> --max-retries 2
+```
+
+默认把结果写到 `docs/_local/agent_result.json`，把协作日志写到 `docs/_local/agent_traces/<run_id>.jsonl`；两者都被 Git 忽略。可用 `--output`、`--trace` 改写路径。模型配置项见 [.env.example](.env.example)，默认 `MAAS_MODEL=openpangu-2.1-pro`，并默认关闭深度思考以控制抽取任务的耗时和费用。
+
+> 当前仓库的 40 项测试使用测试桩验证协议、重试、去重、证据约束与 API 请求构造。真实华为云 MaaS 调用需要配置 API Key 后执行；真实运行的调用次数、耗时与 token 记录会写入 collaboration trace，不把测试桩结果当作模型效果。
+
 ## 当前范围与后续
 
 - **数据质量**：原始 76 条结果已逐条做保守审核，并用教材第六章扫描原文核对隔离项和部分保留项。最终 46 条原样保留、23 条修正、7 条继续隔离，形成 69 条默认检索数据；每条修正或隔离结论均附印刷页码和短引文。默认数据已做术语与关系校正，但仍不是工艺专家逐句签审的生产知识库。
-- **抽取范围**：仅覆盖第六章，本体尚未包含材料牌号、焊接电流等细粒度参数；四种角色共用同一模型，不是异构多智能体。
-- **Schema**：提示词列出 10 类关系，实际结果使用 6 类标签，其中 `performs`、`located_at` 不在原提示清单内；清理版代码已显式记录这一差异。
+- **抽取范围**：原始实验仅覆盖第六章，本体尚未包含材料牌号、焊接电流等细粒度参数。原始 Notebook 是单模型多提示，不是异构多智能体；新增 Agent 工作流补齐了独立角色、消息协作和失败回传，但仍不是自主规划型开放式多 Agent 系统。
+- **Schema**：原始提示词列出 10 类关系，实际落盘使用 6 类标签，其中 `performs`、`located_at` 不在原提示清单内；清理版代码已显式记录这一差异。新增 Agent 抽取只提示实际的 6 类关系，并由 Validator 强制校验。
 - **检索能力**：已实现本地向量主检索、阈值拒答与关键词回退；当前为单跳三元组召回，尚未实现多跳推理，生成答案的质量也需单独评测。
 - **下一步**：对剩余 46 条保留项做逐句复核；改善“船尾/艉部”等同义术语的召回；扩充独立评测集并重新校准阈值，再研究多证据扩展、重排或加权混合。
 
@@ -210,6 +251,8 @@ hull-process-knowledge-graph-rag/
 │  ├─ vector_retrieval.py            # 本地BGE向量检索、阈值拒答、回退入口
 │  ├─ prompting.py                   # 证据格式、有约束 prompt
 │  ├─ pipeline.py                    # 抽取流水线纯 Python 部分
+│  ├─ llm.py                         # 华为云 MaaS OpenAI兼容客户端
+│  ├─ agents.py                      # 四角色Agent、消息、反馈重试、协作日志
 │  └─ cli.py                         # 命令行检索
 ├─ demo/
 │  ├─ demo_server.py                 # 标准库 HTTP 服务
@@ -217,16 +260,19 @@ hull-process-knowledge-graph-rag/
 ├─ scripts/
 │  ├─ build_vector_index.py          # 编码三元组、生成manifest
 │  ├─ query_vector_index.py          # 单条查询诊断
-│  └─ evaluate_retrieval.py          # 关键词/向量/混合对照评测
+│  ├─ evaluate_retrieval.py          # 关键词/向量/混合对照评测
+│  └─ run_multi_agent.py             # 运行MaaS多角色Agent并保存trace
 ├─ notebooks/openpangu_extraction_and_rag.ipynb
 ├─ tests/
 │  ├─ test_kg.py
 │  ├─ test_vector_retrieval.py
-│  └─ test_curation.py
+│  ├─ test_curation.py
+│  └─ test_agents.py
 ├─ models/                           # 本地BGE模型（被gitignore，不随仓库分发）
 ├─ docs/original_graph.png
 ├─ docs/demo.png
 ├─ requirements-optional.txt
+├─ .env.example
 └─ README.md
 ```
 

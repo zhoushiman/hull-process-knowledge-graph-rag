@@ -5,9 +5,10 @@ __pycache__/
 .venv/
 venv/
 .env
+.env.*
+!.env.example
 models/
 *.safetensors
 *.bin
 .ipynb_checkpoints/
 docs/_local/
-
