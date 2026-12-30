@@ -89,6 +89,46 @@ class MultiAgentPipelineTests(unittest.TestCase):
                 for e in events
             ))
 
+    def test_partial_retry_does_not_double_commit_accepted_triples(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            # Attempt 1 accepts one triple and rejects one; attempt 2 returns the
+            # full array again (including an already-accepted triple with higher
+            # confidence) plus the repaired triple.
+            model = FakeChatModel([
+                [triple("船台", "uses", "吊车", confidence=0.8), triple("船台", "bad", "螺栓")],
+                [triple("船台", "uses", "吊车", confidence=0.95), triple("船台", "uses", "螺栓")],
+            ])
+            pipeline = MultiAgentPipeline(
+                model, trace_path=Path(tmp) / "trace.jsonl", max_retries=1, run_id="partial-dedup"
+            )
+            result = pipeline.run("船台配备吊车与螺栓。")
+
+            self.assertEqual(result["stats"]["retries"], 1)
+            self.assertEqual(result["stats"]["unresolved_chunks"], 0)
+            self.assertEqual(result["stats"]["valid_candidates"], 2)
+            self.assertEqual(result["stats"]["merged_triples"], 2)
+            # Only the first chunk batch (good row) + second delta (new row) + finalize.
+            self.assertEqual(len(pipeline.merger.state.inbox), 3)
+            # run_finished is included in the reported trace_events count.
+            self.assertEqual(result["stats"]["trace_events"], len(pipeline.trace.events))
+
+    def test_retry_returning_only_already_committed_triples_skips_empty_batch(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            model = FakeChatModel([
+                [triple("船台", "uses", "吊车"), triple("船台", "bad", "螺栓")],
+                [triple("船台", "uses", "吊车")],
+            ])
+            pipeline = MultiAgentPipeline(
+                model, trace_path=Path(tmp) / "trace.jsonl", max_retries=1, run_id="all-dup-retry"
+            )
+            result = pipeline.run("船台配备吊车。")
+
+            self.assertEqual(result["stats"]["unresolved_chunks"], 0)
+            self.assertEqual(result["stats"]["valid_candidates"], 1)
+            self.assertEqual(result["triples"], [triple("船台", "uses", "吊车", confidence=0.9)])
+            # One non-empty validated batch + finalize request.
+            self.assertEqual(len(pipeline.merger.state.inbox), 2)
+
     def test_retry_budget_is_respected(self):
         with tempfile.TemporaryDirectory() as tmp:
             model = FakeChatModel([[triple("船台", "bad", "吊车")], [triple("船台", "bad", "吊车")]])

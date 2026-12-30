@@ -1,0 +1,4 @@
+# Minimal dependencies for local BGE vector retrieval and the Web demo.
+# Not needed for the offline keyword demo (standard library only).
+jieba==0.42.1
+sentence-transformers==3.4.1

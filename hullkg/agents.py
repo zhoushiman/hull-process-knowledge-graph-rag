@@ -19,7 +19,7 @@ from __future__ import annotations
 import json
 import re
 import uuid
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Protocol
@@ -29,6 +29,7 @@ from .pipeline import (
     OBSERVED_RELATIONS,
     merge_across_chunks,
     normalize_candidates,
+    normalize_entity_name,
     validate_triple,
 )
 from .prompting import build_rag_prompt
@@ -651,6 +652,7 @@ class MultiAgentPipeline:
 
     def _run_chunk(self, chunk_id: int, text: str) -> None:
         attempt = 1
+        committed_keys: set[tuple[str, str, str]] = set()
         request = self._request(
             "extractor",
             "extract_request",
@@ -665,8 +667,27 @@ class MultiAgentPipeline:
             feedback: AgentMessage | None = None
             for response in self.validator.act():
                 if response.kind == "validated_batch":
-                    self._deliver(response)
-                    self.merger.act()
+                    # On a partial retry the model is asked to output a full JSON
+                    # array again, so triples accepted on an earlier attempt can
+                    # come back. Forward only newly accepted triples to Merger.
+                    fresh: list[dict[str, Any]] = []
+                    for triple_row in response.payload.get("triples", []):
+                        key = (
+                            normalize_entity_name(triple_row["head"]),
+                            triple_row["relation"],
+                            normalize_entity_name(triple_row["tail"]),
+                        )
+                        if key not in committed_keys:
+                            committed_keys.add(key)
+                            fresh.append(triple_row)
+                    if fresh:
+                        delta = replace(
+                            response,
+                            content=f"第 {chunk_id} 个文本块新增通过校验 {len(fresh)} 条",
+                            payload={**response.payload, "triples": fresh},
+                        )
+                        self._deliver(delta)
+                        self.merger.act()
                 elif response.kind == "validation_feedback":
                     feedback = response
             if feedback is None:
@@ -763,7 +784,7 @@ class MultiAgentPipeline:
                 "retries": self.trace.count("retry_scheduled"),
                 "unresolved_chunks": len(self.unresolved_issues),
                 "messages": self.trace.count("message"),
-                "trace_events": len(self.trace.events),
+                "trace_events": len(self.trace.events) + 1,  # +1 for run_finished below
                 "token_usage": self._token_usage(),
             }
             result = {
