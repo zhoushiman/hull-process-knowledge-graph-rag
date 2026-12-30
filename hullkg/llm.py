@@ -5,13 +5,15 @@ No key is written to logs or returned in error messages.
 """
 from __future__ import annotations
 
+import http.client
 import json
 import os
+import re
 import time
 import urllib.error
 import urllib.request
 from collections.abc import Callable, Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -48,6 +50,12 @@ def _parse_bool(value: str | None, default: bool = False) -> bool:
     return str(value).strip().lower() in {"1", "true", "yes", "on"}
 
 
+def _redact(text: str, api_key: str) -> str:
+    """Remove credentials that an upstream proxy/error body might echo."""
+    redacted = text.replace(api_key, "[REDACTED]") if api_key else text
+    return re.sub(r"(?i)Bearer\s+[A-Za-z0-9._~+/=-]+", "Bearer [REDACTED]", redacted)
+
+
 def read_env_file(path: str | Path) -> dict[str, str]:
     """Read a small ``KEY=VALUE`` file without logging any values."""
     path = Path(path)
@@ -73,7 +81,7 @@ def read_env_file(path: str | Path) -> dict[str, str]:
 
 @dataclass(frozen=True)
 class LLMConfig:
-    api_key: str
+    api_key: str = field(repr=False)
     base_url: str = DEFAULT_BASE_URL
     model: str = DEFAULT_MODEL
     timeout: float = DEFAULT_TIMEOUT
@@ -164,12 +172,18 @@ class MaaSChatClient:
                     detail = exc.read().decode("utf-8", errors="replace")
                 except Exception:  # pragma: no cover - defensive
                     detail = ""
+                detail = _redact(detail, self.config.api_key)
                 last_error = LLMError(
                     f"华为云 MaaS 请求失败：HTTP {exc.code} {detail[:400]}".rstrip()
                 )
                 if exc.code not in {429, 500, 502, 503, 504} or attempt >= self.config.max_http_retries:
                     raise last_error from exc
-            except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            except (
+                urllib.error.URLError,
+                TimeoutError,
+                OSError,
+                http.client.HTTPException,
+            ) as exc:
                 last_error = LLMError(f"无法连接华为云 MaaS：{type(exc).__name__}")
                 if attempt >= self.config.max_http_retries:
                     raise last_error from exc

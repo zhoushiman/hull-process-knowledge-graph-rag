@@ -156,7 +156,7 @@ python -m hullkg.cli --stats
 python -m unittest discover -s tests -v
 ```
 
-当前 40 项测试通过，覆盖原始数据、检索、prompt、Notebook 输出保护、向量相似度排序、阈值放行与拒答、教材复核版的稳定 ID、审核表计数、文件哈希和原句证据完整性，以及 Agent 消息协议、校验回传、重试上限、合并去重、Query 证据约束和 MaaS 请求构造。真实模型指标由 `scripts/evaluate_retrieval.py` 在 30 题评测集上复现，结果明细保存在 `data/retrieval_eval_results.json`。
+当前 47 项测试通过，覆盖原始数据、检索、prompt、Notebook 输出保护、向量相似度排序、阈值放行与拒答、教材复核版的稳定 ID、审核表计数、文件哈希和原句证据完整性，以及 Agent 消息协议、校验回传、重试上限、合并去重、Query 证据约束、置信度/关系类型边界、密钥脱敏和 MaaS 请求构造。真实模型指标由 `scripts/evaluate_retrieval.py` 在 30 题评测集上复现，结果明细保存在 `data/retrieval_eval_results.json`。
 
 ```powershell
 python scripts\build_vector_index.py
@@ -200,7 +200,8 @@ flowchart LR
 - **独立状态**：每个 Agent 都有自己的 `inbox`、`outbox`、LLM 调用计数和阶段元数据；消息包含发送者、接收者、类型与载荷。
 - **反馈回环**：Validator 会检查 JSON 解析、实体非空、关系白名单、自反、置信度等；不通过就把问题退回 Extractor，最多重试 2 次，仍不通过则记录为未解决。
 - **工具与模型分工**：Extractor 和 Query 调用 `openPangu-2.1-Pro`；Validator 和 Merger 使用确定性规则工具，便于复现与审计。
-- **协作日志**：逐条写入 `message`、`llm_call`、`validation`、`retry_scheduled`、`retry_exhausted`、`merge_completed` 等事件。
+- **Query 证据门槛**：Agent 路径处理新抽取的三元组，没有预构建的 BGE 索引，采用比原关键词回退更严格的词面检索：必须命中完整实体，或至少两个字符单元重叠；无证据则直接拒答。默认知识库的 BGE 向量检索仍独立保留。
+- **协作日志**：逐条写入 `message`、`message_delivered`、`llm_call`、`validation`、`retry_scheduled`、`retry_exhausted`、`merge_completed` 等事件。
 - **安全配置**：API Key 只从环境变量 `MAAS_API_KEY` 或本地 `.env` 读取；`.env` 已被 `.gitignore` 忽略，错误信息和日志不会输出 Key。
 
 华为云 MaaS 的 `openPangu-2.1-Pro` 预置服务目前仅支持“西南-贵阳一”区域；需要先实名认证、配置 MaaS 委托授权并开通预置服务。
@@ -211,18 +212,20 @@ flowchart LR
 Copy-Item .env.example .env
 # 编辑 .env，填入华为云 MaaS API Key
 python scripts\run_multi_agent.py --check-config
-python scripts\run_multi_agent.py --input <你的第六章文本.txt> --question "激光经纬仪有什么用途？"
+python scripts\run_multi_agent.py --input "path\to\source_text.txt" --question "激光经纬仪有什么用途？"
 ```
 
 也可以只抽取、不提问：
 
 ```powershell
-python scripts\run_multi_agent.py --input <你的第六章文本.txt> --max-retries 2
+python scripts\run_multi_agent.py --input "path\to\source_text.txt" --max-retries 2
 ```
 
 默认把结果写到 `docs/_local/agent_result.json`，把协作日志写到 `docs/_local/agent_traces/<run_id>.jsonl`；两者都被 Git 忽略。可用 `--output`、`--trace` 改写路径。模型配置项见 [.env.example](.env.example)，默认 `MAAS_MODEL=openpangu-2.1-pro`，并默认关闭深度思考以控制抽取任务的耗时和费用。
 
-> 当前仓库的 40 项测试使用测试桩验证协议、重试、去重、证据约束与 API 请求构造。真实华为云 MaaS 调用需要配置 API Key 后执行；真实运行的调用次数、耗时与 token 记录会写入 collaboration trace，不把测试桩结果当作模型效果。
+真实 MaaS 冒烟验证（2026-12-30，`openpangu-2.1-pro`）：用教材 4 段短摘录和对应小标题运行，Extractor 调用 1 次、耗时 5.35 秒，返回 15 条候选；Validator 规则校验通过 15 条；Merger 去重后 15 条；Query 基于证据回答“激光经纬仪用于艉部下段定位”，引用 1 条证据。两次模型调用共消耗 1,269 tokens，该样例未触发重试。过程见[真实运行协作日志](docs/agent_trace_example.jsonl)。
+
+这只是一条接口与协作链路冒烟验证，不是抽取准确率评测；重试路径由单元测试覆盖。当前仓库的 47 项测试使用测试桩验证协议、重试、去重、证据约束与 API 请求构造。真实运行结果写入 `docs/_local` 下的协作日志，不把测试桩结果当作模型效果。
 
 ## 当前范围与后续
 
@@ -271,6 +274,7 @@ hull-process-knowledge-graph-rag/
 ├─ models/                           # 本地BGE模型（被gitignore，不随仓库分发）
 ├─ docs/original_graph.png
 ├─ docs/demo.png
+├─ docs/agent_trace_example.jsonl
 ├─ requirements-optional.txt
 ├─ .env.example
 └─ README.md

@@ -29,7 +29,6 @@ from .pipeline import (
     OBSERVED_RELATIONS,
     merge_across_chunks,
     normalize_candidates,
-    parse_json_array,
     validate_triple,
 )
 from .prompting import build_rag_prompt
@@ -130,6 +129,7 @@ class TraceRecorder:
 
 class BaseAgent:
     role = "agent"
+    allowed_senders: frozenset[str] = frozenset()
 
     def __init__(self, run_id: str, trace: TraceRecorder, client: ChatModel | None = None) -> None:
         self.state = AgentState(run_id=run_id)
@@ -140,6 +140,14 @@ class BaseAgent:
         if message.recipient != self.role:
             raise AgentProtocolError(
                 f"{self.role} 收到发给 {message.recipient} 的消息 {message.kind}"
+            )
+        if message.run_id != self.state.run_id:
+            raise AgentProtocolError(
+                f"{self.role} 收到其他运行 {message.run_id} 的消息"
+            )
+        if self.allowed_senders and message.sender not in self.allowed_senders:
+            raise AgentProtocolError(
+                f"{self.role} 收到未授权发送者 {message.sender} 的消息 {message.kind}"
             )
         self.state.inbox.append(message)
 
@@ -192,14 +200,16 @@ class BaseAgent:
         )
         return result
 
-    def _last_message(self, expected_kinds: set[str]) -> AgentMessage:
-        if not self.state.inbox:
+    def _next_message(self, expected_kinds: set[str]) -> AgentMessage:
+        cursor = int(self.state.metadata.get("inbox_cursor", 0))
+        if cursor >= len(self.state.inbox):
             raise AgentProtocolError(f"{self.role} 尚未收到任务消息")
-        message = self.state.inbox[-1]
+        message = self.state.inbox[cursor]
         if message.kind not in expected_kinds:
             raise AgentProtocolError(
                 f"{self.role} 不能处理消息 {message.kind}，期望 {sorted(expected_kinds)}"
             )
+        self.state.metadata["inbox_cursor"] = cursor + 1
         return message
 
     def act(self) -> AgentMessage | list[AgentMessage] | None:
@@ -221,6 +231,14 @@ def extraction_instructions() -> str:
 2. confidence 取 0 到 1；只在原文直接支持时给出高置信度。
 3. 实体尽量使用原文原词；不要补写原文没有的工序、工具或因果关系。
 4. 只输出JSON数组，不要Markdown、解释或推理过程；没有明确事实时输出 []。
+
+关系判定：
+- composes：整体由部分构成、包含子类；设备配备、工具使用不要写成 composes。
+- uses：工艺、方法或场所使用、配备、采用某设备、工具、材料或方法；如“船台 uses 大型吊车”“艏总段合拢 uses 松紧螺丝”。
+- requires：必须满足的条件、精度、材料或前置工作。
+- connects_to：两个结构或部件直接连接；工具通过 uses 关联到工序，不要把工具写成 connects_to 的主语。
+- located_at：空间位置；距离、尺寸和间距不要写成 located_at。
+- performs：工艺或方法执行某动作、实现某结果；施动者是工艺或方法，不是工具。
 """
 
 
@@ -244,8 +262,37 @@ def extraction_messages(text: str, feedback: dict[str, Any] | None = None) -> li
     ]
 
 
+def parse_candidate_response(response: str) -> tuple[list[dict[str, Any]], str]:
+    """Parse a model response and return (candidates, parse_error).
+
+    The parser still tolerates Markdown fences and surrounding prose, but it
+    uses ``json.JSONDecoder`` instead of guessing from a literal ``[]``.
+    """
+    if not isinstance(response, str):
+        return [], "模型响应不是字符串"
+    source = response.strip()
+    fenced = re.search(r"```(?:json)?\s*(\[.*?\])\s*```", source, flags=re.S | re.I)
+    if fenced:
+        source = fenced.group(1)
+    start = source.find("[")
+    if start < 0:
+        return [], "模型响应中未找到 JSON 数组"
+    try:
+        rows, _ = json.JSONDecoder().raw_decode(source[start:])
+    except (ValueError, TypeError):
+        return [], "模型响应中的 JSON 数组无法解析"
+    if not isinstance(rows, list):
+        return [], "模型响应顶层不是 JSON 数组"
+    non_objects = [row for row in rows if not isinstance(row, dict)]
+    candidates = normalize_candidates([row for row in rows if isinstance(row, dict)])
+    if non_objects:
+        return candidates, f"JSON 数组中有 {len(non_objects)} 个元素不是对象"
+    return candidates, ""
+
+
 class ExtractorAgent(BaseAgent):
     role = "extractor"
+    allowed_senders = frozenset({"orchestrator", "validator"})
 
     def __init__(
         self,
@@ -261,7 +308,7 @@ class ExtractorAgent(BaseAgent):
         self.temperature = temperature
 
     def act(self) -> AgentMessage:
-        request = self._last_message({"extract_request", "validation_feedback"})
+        request = self._next_message({"extract_request", "validation_feedback"})
         payload = request.payload
         text = str(payload["text"])
         chunk_id = int(payload["chunk_id"])
@@ -277,10 +324,7 @@ class ExtractorAgent(BaseAgent):
             max_tokens=self.max_tokens,
             temperature=self.temperature,
         )
-        candidates = normalize_candidates(parse_json_array(response.text))
-        parse_error = ""
-        if not candidates and not re.search(r"\[\s*\]", response.text):
-            parse_error = "模型响应中未解析到合法的三元组 JSON 数组"
+        candidates, parse_error = parse_candidate_response(response.text)
         self.state.metadata["last_candidates"] = candidates
         self.state.metadata["last_parse_error"] = parse_error
         return self._emit(
@@ -299,6 +343,7 @@ class ExtractorAgent(BaseAgent):
 
 class ValidatorAgent(BaseAgent):
     role = "validator"
+    allowed_senders = frozenset({"extractor"})
 
     def __init__(
         self,
@@ -312,7 +357,7 @@ class ValidatorAgent(BaseAgent):
         self.state.metadata.update({"accepted": 0, "rejected": 0, "batches": 0})
 
     def act(self) -> list[AgentMessage]:
-        request = self._last_message({"candidates"})
+        request = self._next_message({"candidates"})
         payload = request.payload
         chunk_id = int(payload["chunk_id"])
         attempt = int(payload.get("attempt", 1))
@@ -377,13 +422,14 @@ class ValidatorAgent(BaseAgent):
 
 class MergerAgent(BaseAgent):
     role = "merger"
+    allowed_senders = frozenset({"orchestrator", "validator"})
 
     def __init__(self, run_id: str, trace: TraceRecorder) -> None:
         super().__init__(run_id, trace)
         self.state.metadata.update({"batches": 0, "rows": 0, "merged": []})
 
     def act(self) -> AgentMessage | None:
-        request = self._last_message({"validated_batch", "finalize_request"})
+        request = self._next_message({"validated_batch", "finalize_request"})
         if request.kind == "validated_batch":
             rows = request.payload.get("triples", [])
             self.state.metadata["batches"] += 1
@@ -420,6 +466,7 @@ class MergerAgent(BaseAgent):
 
 class QueryAgent(BaseAgent):
     role = "query"
+    allowed_senders = frozenset({"orchestrator"})
 
     def __init__(
         self,
@@ -437,13 +484,22 @@ class QueryAgent(BaseAgent):
         self.max_evidence = max_evidence
 
     def act(self) -> AgentMessage:
-        request = self._last_message({"answer_request"})
+        request = self._next_message({"answer_request"})
         question = str(request.payload.get("question", "")).strip()
         triples = list(request.payload.get("triples", []))
-        retrieval = Retriever(triples).ask(
-            question, top_k=self.top_k, max_triples=self.max_evidence
+        retriever = Retriever(triples)
+        # The agent path works on freshly extracted triples without a prebuilt
+        # BGE index. Keep its lexical guard stricter than the fallback demo:
+        # require an exact entity hit or at least two matching character units.
+        entities = retriever.retrieve_entities(question, top_k=max(self.top_k * 3, self.top_k))
+        entities = [
+            entity
+            for entity in entities
+            if entity.get("exact") or int(entity.get("overlap", 0)) >= 2
+        ]
+        evidence = retriever.related_triples(
+            [entity["name"] for entity in entities], max_triples=self.max_evidence
         )
-        evidence = retrieval.get("triples", [])
         if not question or not evidence:
             self.trace.record(
                 "query_abstained",
@@ -459,7 +515,7 @@ class QueryAgent(BaseAgent):
                 {
                     "answer": "根据当前抽取的三元组，无法回答该问题。",
                     "evidence": [],
-                    "entities": retrieval.get("entities", []),
+                    "entities": entities,
                     "abstained": True,
                 },
             )
@@ -475,7 +531,7 @@ class QueryAgent(BaseAgent):
             {
                 "answer": response.text.strip(),
                 "evidence": evidence,
-                "entities": retrieval.get("entities", []),
+                "entities": entities,
                 "abstained": False,
             },
         )
@@ -559,6 +615,7 @@ class MultiAgentPipeline:
             "query": self.query,
         }
         self.unresolved_issues: list[dict[str, Any]] = []
+        self._started = False
 
     def _request(
         self,
@@ -586,6 +643,11 @@ class MultiAgentPipeline:
         if message.recipient not in self.agents:
             raise AgentProtocolError(f"没有可接收 {message.recipient} 消息的 Agent")
         self.agents[message.recipient].receive(message)
+        self.trace.record(
+            "message_delivered",
+            run_id=self.run_id,
+            **_trace_message_fields(message),
+        )
 
     def _run_chunk(self, chunk_id: int, text: str) -> None:
         attempt = 1
@@ -643,6 +705,10 @@ class MultiAgentPipeline:
         chunks: list[str] | None = None,
         question: str | None = None,
     ) -> dict[str, Any]:
+        if self._started:
+            raise RuntimeError(
+                "每个 MultiAgentPipeline 实例只运行一次；请新建实例以隔离状态和 trace。"
+            )
         run_chunks = (
             [chunk.strip() for chunk in chunks if chunk and chunk.strip()]
             if chunks is not None
@@ -650,6 +716,7 @@ class MultiAgentPipeline:
         )
         if not run_chunks:
             raise ValueError("待抽取文本不能为空")
+        self._started = True
         self.trace.record(
             "run_started",
             run_id=self.run_id,

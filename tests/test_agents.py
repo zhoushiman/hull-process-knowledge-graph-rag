@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+import http.client
 import io
 import json
+import math
 import tempfile
 import unittest
 import urllib.error
@@ -9,8 +11,10 @@ from pathlib import Path
 
 from hullkg.agents import (
     AGENT_RELATIONS,
+    AgentMessage,
     AgentProtocolError,
     MultiAgentPipeline,
+    parse_candidate_response,
     split_text,
 )
 from hullkg.llm import (
@@ -20,6 +24,7 @@ from hullkg.llm import (
     LLMResult,
     MaaSChatClient,
 )
+from hullkg.pipeline import validate_triple
 
 
 class FakeChatModel:
@@ -76,6 +81,7 @@ class MultiAgentPipelineTests(unittest.TestCase):
             names = [event["event"] for event in events]
             self.assertIn("validation", names)
             self.assertIn("retry_scheduled", names)
+            self.assertIn("message_delivered", names)
             self.assertEqual(events[-1]["event"], "run_finished")
             self.assertTrue(any(
                 e["event"] == "message" and e["sender"] == "validator"
@@ -146,6 +152,47 @@ class MultiAgentPipelineTests(unittest.TestCase):
         pipeline = MultiAgentPipeline(model, run_id="protocol")
         with self.assertRaises(AgentProtocolError):
             pipeline.validator.act()
+
+    def test_pipeline_instance_cannot_silently_reuse_agent_state(self):
+        model = FakeChatModel([[triple("船台", "uses", "吊车")]])
+        pipeline = MultiAgentPipeline(model, run_id="single-use")
+        first = pipeline.run("船台配备吊车。")
+        self.assertEqual(len(first["triples"]), 1)
+        with self.assertRaises(RuntimeError):
+            pipeline.run("船台配备吊车。")
+        self.assertEqual(len(model.calls), 1)
+
+    def test_query_agent_rejects_single_character_overlap_as_evidence(self):
+        model = FakeChatModel([[triple("船台", "uses", "吊车")]])
+        pipeline = MultiAgentPipeline(model, run_id="weak-overlap")
+        result = pipeline.run("船台配备吊车。", question="火车如何制造？")
+        self.assertTrue(result["abstained"])
+        self.assertEqual(result["evidence"], [])
+        self.assertEqual(result["stats"]["query_calls"], 0)
+
+    def test_parser_reports_malformed_array_and_non_object_elements(self):
+        self.assertTrue(parse_candidate_response("not json")[1])
+        self.assertTrue(parse_candidate_response("```json\n[{bad\n```")[1])
+        candidates, error = parse_candidate_response(json.dumps([1, triple("船台", "uses", "吊车")]))
+        self.assertIn("不是对象", error)
+        self.assertEqual(len(candidates), 1)
+
+    def test_validator_rejects_non_string_relation_and_invalid_confidence(self):
+        base = triple("船台", "uses", "吊车")
+        self.assertTrue(validate_triple(base)[0])
+        self.assertFalse(validate_triple({**base, "relation": ["uses"]})[0])
+        self.assertFalse(validate_triple({**base, "confidence": 1.01})[0])
+        self.assertFalse(validate_triple({**base, "confidence": math.nan})[0])
+
+    def test_agent_rejects_wrong_sender_and_wrong_run(self):
+        model = FakeChatModel([])
+        pipeline = MultiAgentPipeline(model, run_id="protocol-2")
+        wrong_sender = AgentMessage("protocol-2", "merger", "extractor", "extract_request", "")
+        with self.assertRaises(AgentProtocolError):
+            pipeline.extractor.receive(wrong_sender)
+        wrong_run = AgentMessage("other-run", "orchestrator", "extractor", "extract_request", "")
+        with self.assertRaises(AgentProtocolError):
+            pipeline.extractor.receive(wrong_run)
 
     def test_prompt_uses_the_six_actual_relation_labels(self):
         from hullkg.agents import extraction_instructions
@@ -241,6 +288,48 @@ class MaaSClientTests(unittest.TestCase):
             client.chat([{"role": "user", "content": "测试"}])
         self.assertIn("HTTP 401", str(context.exception))
         self.assertNotIn("super-secret-key", str(context.exception))
+
+    def test_config_repr_and_echoed_error_body_do_not_expose_key(self):
+        key = "super-secret-key"
+        config = LLMConfig(api_key=key)
+        self.assertNotIn(key, repr(config))
+
+        def transport(request, timeout):
+            raise urllib.error.HTTPError(
+                request.full_url,
+                401,
+                "Unauthorized",
+                {},
+                io.BytesIO(f"Authorization: Bearer {key}; key={key}".encode("utf-8")),
+            )
+
+        client = MaaSChatClient(
+            LLMConfig(api_key=key, max_http_retries=0), transport=transport
+        )
+        with self.assertRaises(LLMError) as context:
+            client.chat([{"role": "user", "content": "测试"}])
+        self.assertNotIn(key, str(context.exception))
+        self.assertIn("[REDACTED]", str(context.exception))
+
+    def test_incomplete_read_is_retried_and_wrapped_as_llm_error(self):
+        calls = {"count": 0}
+
+        def transport(request, timeout):
+            calls["count"] += 1
+            if calls["count"] == 1:
+                raise http.client.IncompleteRead(b"partial")
+            return json.dumps(
+                {"choices": [{"message": {"content": "ok"}, "finish_reason": "stop"}]}
+            ).encode("utf-8")
+
+        client = MaaSChatClient(
+            LLMConfig(api_key="test-key", max_http_retries=1),
+            transport=transport,
+            sleep=lambda _: None,
+        )
+        result = client.chat([{"role": "user", "content": "测试"}])
+        self.assertEqual(result.text, "ok")
+        self.assertEqual(calls["count"], 2)
 
 
 if __name__ == "__main__":

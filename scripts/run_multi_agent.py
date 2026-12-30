@@ -58,7 +58,15 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main() -> int:
-    args = build_parser().parse_args()
+    parser = build_parser()
+    args = parser.parse_args()
+    if args.max_retries < 0:
+        parser.error("--max-retries 不能小于 0")
+    for name in ("max_tokens", "query_max_tokens", "top_k", "max_evidence", "chunk_chars"):
+        if getattr(args, name) <= 0:
+            parser.error(f"--{name.replace('_', '-')} 必须大于 0")
+    if not 0 <= args.temperature <= 2:
+        parser.error("--temperature 必须在 0 到 2 之间")
     try:
         config = LLMConfig.from_env(require_key=not args.check_config)
     except LLMConfigurationError as exc:
@@ -72,7 +80,7 @@ def main() -> int:
         print(f"  Base URL：{config.base_url}")
         print(f"  Model：{config.model}")
         print(f"  Thinking：{'开启' if config.enable_thinking else '关闭（抽取任务默认）'}")
-        return 0
+        return 0 if config.api_key else 1
     if not args.input:
         print("缺少 --input；使用 --check-config 可单独检查配置。", file=sys.stderr)
         return 2

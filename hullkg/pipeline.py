@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import json
+import math
 import re
 from collections.abc import Callable
 from typing import Any
@@ -71,13 +72,14 @@ def validate_triple(t: dict[str, Any], allowed_relations: set[str] | None = None
         return False, "实体为空"
     if len(head) > 50 or len(tail) > 50:
         return False, "实体名过长"
-    if rel not in allowed:
+    if not isinstance(rel, str) or rel not in allowed:
         return False, "关系类型不在允许集合"
     if head.strip() == tail.strip():
         return False, "自反关系"
     try:
-        if float(t.get("confidence", 0)) < 0.5:
-            return False, "置信度过低"
+        confidence = float(t.get("confidence", 0))
+        if not math.isfinite(confidence) or confidence < 0.5 or confidence > 1.0:
+            return False, "置信度不在允许范围"
     except (TypeError, ValueError):
         return False, "置信度非法"
     return True, "有效"
@@ -122,4 +124,3 @@ def merge_across_chunks(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
 def extract_with_thought(text: str, generate: Generate, max_new_tokens: int = 2048, temperature: float = 0.2) -> list[dict[str, Any]]:
     response = generate(extraction_prompt(text), max_new_tokens, temperature)
     return normalize_candidates(parse_json_array(response))
-
